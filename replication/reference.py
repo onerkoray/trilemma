@@ -124,6 +124,10 @@ def registry():
     ).fetchall()
     text = (ROOT / "worker/stores.mjs").read_text()
     statement = re.search(r"`(INSERT INTO positions[^`]+)`", text).group(1)
+    # D1 uses numbered placeholders ?1..?9. Python 3.13 warns and 3.14 refuses to bind a
+    # sequence to them, so check they are in order and bind positionally.
+    assert re.findall(r"\?(\d+)", statement) == [str(i) for i in range(1, 10)], statement
+    statement = re.sub(r"\?\d+", "?", statement)
     for i in range(3):
         db.execute(statement, (str(i), "2026-01-02T00:00:00.000Z", "3", -1, -1, 6, 4, "3", 1))
     assert db.execute("SELECT COUNT(*) FROM positions").fetchone() == (3,)

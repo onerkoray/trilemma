@@ -52,7 +52,7 @@ const V = { h3: [200, 34], h1: [34, 322], h2: [366, 322] };
 function drawTriangle(svg, weights, horn) {
   svg.replaceChildren();
   const pts = [V.h3, V.h1, V.h2].map((v) => v.join(",")).join(" ");
-  svg.append(svgEl("polygon", { points: pts, style: "fill:var(--wash);stroke:var(--line)", "stroke-width": 1.5 }));
+  svg.append(svgEl("polygon", { points: pts, "data-css": "fill:var(--wash);stroke:var(--line)", "stroke-width": 1.5 }));
   // the unresolved band: 0.01 < f_sim < 0.99 → between two lines parallel to the base
   const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
   for (const t of [0.01, 0.99]) {
@@ -272,21 +272,49 @@ $$(".ranges input").forEach((i) =>
 );
 $("#r-run").addEventListener("click", runMC);
 
+// 20,000 draws take about 65 ms on a desktop and 250 ms on a slow phone. A module
+// worker keeps the page responsive; without one the same call runs here.
+let mcWorker = null,
+  mcRequest = 0;
+try {
+  mcWorker = new Worker("/uncertainty-worker.mjs", { type: "module" });
+} catch {}
+
 function runMC() {
   const v = (id) => $(id).valueAsNumber;
+  const ranges = {
+    log10fP: [v("#r-fp-lo"), v("#r-fp-hi")],
+    log10fI: [v("#r-fi-lo"), v("#r-fi-hi")],
+    log10NI: [v("#r-ni-lo"), v("#r-ni-hi")],
+  };
+  const options = { draws: 20000, seed: "ui" };
+  const button = $("#r-run");
+  if (!mcWorker) {
+    try {
+      return showMC(runUncertainty(ranges, options));
+    } catch (e) {
+      return showMC(null, e.message);
+    }
+  }
+  const id = ++mcRequest;
+  button.setAttribute("aria-busy", "true");
+  mcWorker.onmessage = ({ data }) => {
+    if (data.id !== mcRequest) return;
+    button.removeAttribute("aria-busy");
+    showMC(data.result, data.error);
+  };
+  mcWorker.onerror = () => {
+    mcWorker = null;
+    button.removeAttribute("aria-busy");
+    runMC();
+  };
+  mcWorker.postMessage({ id, ranges, options });
+}
+
+function showMC(r, message) {
   const err = $("#r-error");
-  let r;
-  try {
-    r = runUncertainty(
-      {
-        log10fP: [v("#r-fp-lo"), v("#r-fp-hi")],
-        log10fI: [v("#r-fi-lo"), v("#r-fi-hi")],
-        log10NI: [v("#r-ni-lo"), v("#r-ni-hi")],
-      },
-      { draws: 20000, seed: "ui" },
-    );
-  } catch (e) {
-    err.textContent = e.message;
+  if (message) {
+    err.textContent = message;
     err.hidden = false;
     $("#mc-out").hidden = true;
     return;
@@ -302,7 +330,7 @@ function runMC() {
     .filter((k) => r.horns[k] > 0)
     .map(
       (k) =>
-        `<div style="width:${r.horns[k] * 100}%;background:${HORN_COLOR[k]}" title="${HORN_LABEL[k]} ${(r.horns[k] * 100).toFixed(1)}%">${r.horns[k] > 0.08 ? `${(r.horns[k] * 100).toFixed(0)}%` : ""}</div>`,
+        `<div data-css="width:${r.horns[k] * 100}%;background:${HORN_COLOR[k]}" title="${HORN_LABEL[k]} ${(r.horns[k] * 100).toFixed(1)}%">${r.horns[k] > 0.08 ? `${(r.horns[k] * 100).toFixed(0)}%` : ""}</div>`,
     )
     .join("");
   $("#mc-horns").insertAdjacentHTML("afterend", "");
@@ -316,7 +344,7 @@ function runMC() {
   leg.innerHTML = order
     .map(
       (k) =>
-        `<span><i style="background:${HORN_COLOR[k]}"></i>${HORN_LABEL[k]} ${(r.horns[k] * 100).toFixed(1)}%</span>`,
+        `<span><i data-css="background:${HORN_COLOR[k]}"></i>${HORN_LABEL[k]} ${(r.horns[k] * 100).toFixed(1)}%</span>`,
     )
     .join("");
 
@@ -324,7 +352,7 @@ function runMC() {
   $("#mc-sens").innerHTML = r.sensitivity
     .map(
       (s) =>
-        `<div class="sens"><span>${names[s.key]}</span><div class="track"><div class="fill" style="width:${Math.abs(s.rho) * 100}%"></div></div><span>${s.rho.toFixed(2)}</span></div>`,
+        `<div class="sens"><span>${names[s.key]}</span><div class="track"><div class="fill" data-css="width:${Math.abs(s.rho) * 100}%"></div></div><span>${s.rho.toFixed(2)}</span></div>`,
     )
     .join("");
 

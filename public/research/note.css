@@ -227,3 +227,7 @@ th {
     font-size: 36px;
   }
 }
+
+.right {
+  float: right;
+}

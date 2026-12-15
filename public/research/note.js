@@ -60,7 +60,7 @@ function update() {
   ]
     .map(
       ([k, v]) =>
-        `<div>${k} · BF ${v.bayesFactor.toFixed(3)} <strong style="float:right">${pct(v.posterior)}</strong></div><div class="meter"><div style="width:${100 * v.posterior}%"></div></div>`,
+        `<div>${k} · BF ${v.bayesFactor.toFixed(3)} <strong class="right">${pct(v.posterior)}</strong></div><div class="meter"><div data-css="width:${100 * v.posterior}%"></div></div>`,
     )
     .join("");
   const params = new URLSearchParams({ ...o, ...c });

@@ -43,7 +43,7 @@ function render(input) {
       const tracks = Object.entries(r.margins)
         .map(([key, v]) => {
           const w = Math.min(Math.abs(v ?? 0) * 2.5, 50);
-          return `<div class="track"><span>${titles[key]}</span><div aria-hidden="true"><i class="${v < 0 ? "negative" : ""}" style="width:${w}%;left:${v < 0 ? 50 - w : 50}%"></i></div><span class="${v < 0 ? "bad" : ""}">${value(v)}</span></div>`;
+          return `<div class="track"><span>${titles[key]}</span><div aria-hidden="true"><i class="${v < 0 ? "negative" : ""}" data-css="width:${w}%;left:${v < 0 ? 50 - w : 50}%"></i></div><span class="${v < 0 ? "bad" : ""}">${value(v)}</span></div>`;
         })
         .join("");
       return `<section class="stripe"><b>${names[r.id]}<span class="${r.status === "excluded" ? "bad" : ""}">${r.status} · ${r.limiting}</span></b>${tracks}</section>`;

@@ -1,6 +1,6 @@
 // Validate a clean release, without downloading tools or accessing the network.
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync } from "node:fs";
+import { readFileSync, readdirSync, statSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 process.chdir(fileURLToPath(new URL("..", import.meta.url)));
@@ -12,7 +12,18 @@ for (const line of manifest) {
   if (createHash("sha256").update(readFileSync(file)).digest("hex") !== digest)
     throw Error("Modified file " + file);
 }
-console.log("PASS", manifest.length, "file hashes");
+// Every file in the distribution must be listed, so a new file cannot escape the manifest.
+const listed = new Set(manifest.map((l) => l.split("  ")[1]));
+const skip = new Set([".git", "node_modules", "__pycache__", ".wrangler", ".vercel"]);
+const walk = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    if (skip.has(name)) return [];
+    const path = dir === "." ? name : `${dir}/${name}`;
+    return statSync(path).isDirectory() ? walk(path) : [path];
+  });
+const unlisted = walk(".").filter((f) => f !== "SHA256SUMS" && !listed.has(f));
+if (unlisted.length) throw Error("Not in SHA256SUMS: " + unlisted.slice(0, 10).join(", "));
+console.log("PASS", manifest.length, "file hashes, no unlisted file");
 const node = process.execPath,
   python = process.env.PYTHON || "python";
 function run(cmd, args, quiet = false) {

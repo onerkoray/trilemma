@@ -329,7 +329,7 @@ function observerResults(r) {
   return (
     top +
     box(
-      '<div class="eyebrow" style="margin-bottom:12px">Illustrative model · conditional shares</div>' +
+      '<div class="eyebrow spaced">Illustrative model · conditional shares</div>' +
         metrics([
           ["Any simulation", pct(a.sim)],
           ["Full universe", pct(a.full)],

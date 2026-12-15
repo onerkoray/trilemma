@@ -99,9 +99,11 @@ There are no accounts, cookies, analytics scripts or third-party requests. On th
 
 Local use needs no account. The same handler runs on two hosts.
 
-**Vercel** (the public site, https://trilemma.korayoner.dev/). [vercel.json](vercel.json) serves `public/` as static files and routes `/api/*` to [api/handler.js](api/handler.js); there is no build step. The stateless endpoints (`/api/research`, `/api/evaluate`) need nothing else. The position registry needs a Redis database with a REST interface, such as Upstash from the Vercel Marketplace, exposed as `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Without them, `/api/positions` and `/api/stats` answer 503 and the rest of the site works. Writes share one fixed-window limit of 20 per minute.
+**Vercel** (the public site, https://trilemma.korayoner.dev/). [vercel.json](vercel.json) serves `public/` as static files and routes `/api/*` to [api/handler.js](api/handler.js); there is no build step. The stateless endpoints (`/api/research`, `/api/evaluate`) need nothing else. The position registry needs a Redis database with a REST interface, such as Upstash from the Vercel Marketplace, exposed as `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Without them, `/api/positions` and `/api/stats` answer 503 and the rest of the site works. Writes share one fixed-window limit of 20 per minute. On Vercel only, [middleware.ts](middleware.ts) also keeps one page-load total per page in the same database; self-hosted copies count nothing.
 
-**Cloudflare Workers.** Create a D1 database, put its ID in [wrangler.toml](wrangler.toml) and apply both migrations. The rate limiting binding is already configured; no secret is needed.
+**Cloudflare Workers** (self-hosting). Create a D1 database, put its ID in [wrangler.toml](wrangler.toml) and apply both migrations. The rate limiting binding is already configured; no secret is needed.
+
+Both hosts send the same security headers: a Content-Security-Policy that allows only the site's own scripts, styles, fonts and API, with no inline code ([vercel.json](vercel.json), mirrored in [public/_headers](public/_headers) for Cloudflare). `npm run dev` serves them too, so the browser test fails on a violation.
 
 ~~~sh
 npx wrangler d1 create trilemma
