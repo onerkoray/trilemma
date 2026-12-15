@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>What decides a simulated fraction? · Trilemma technical report</title>
+<style>
+@page {size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#152c3b;font:11.6pt/1.45 'Liberation Serif',serif;font-variant-numeric:tabular-nums}
+article{position:relative;width:210mm;height:296.6mm;padding:15mm 21mm 18mm;break-after:page}
+article:last-child{break-after:auto}header,footer,small,h3,caption,th,td,.by,.top,figcaption{font-family:'Liberation Sans',sans-serif}
+header,footer,.by{display:flex;align-items:center;justify-content:space-between;font-size:9pt}
+header{border-top:3px solid #006961;padding:10px 0 19px;color:#006961;letter-spacing:.1em;font-weight:bold;text-transform:uppercase}
+footer{position:absolute;bottom:12mm;left:21mm;right:21mm;border-top:1px solid #b6c9c8;padding-top:9px;color:#49606d}
+h1,h2,p,figure{margin:0}h1{font-size:35pt;letter-spacing:-1.2px;font-weight:400;line-height:1.03}
+h2{font-size:24pt;letter-spacing:-.5px;font-weight:400;line-height:1.1;margin-bottom:17px}
+h3,caption{font-size:10pt;text-align:left;color:#006961;margin:19px 0 6px}
+h3{letter-spacing:.02em}p{margin:6px 0 10px}i{font-weight:400}
+.by{margin:19px 0 14px;color:#385569}.sub{font-size:17pt;margin-top:6px;color:#006961}
+.top{font-size:10.5pt;line-height:1.5;background:#eef5f2;padding:13px 16px;border-left:3px solid #006961}
+.eq{font-size:12pt;background:#f0f4f5;margin:11px 0;padding:9px 14px;text-align:center;font-style:italic}
+table{border-collapse:collapse;width:100%;margin:11px 0 13px}td,th{font-size:9.5pt;padding:6px 8px;text-align:right;border-bottom:1px solid #d3dfe1}td:first-child,th:first-child{text-align:left}th{color:#006961;background:#edf4f2}
+code{font:9.5pt 'Liberation Mono',monospace}
+small,figcaption{display:block;font-size:9.3pt;color:#435c68;line-height:1.47}
+figure{margin:16px 0}svg{width:100%;display:block}a{color:#006961}strong{color:#006961}
+article:nth-child(2) td,article:nth-child(2) th{padding:4px 8px} article:nth-child(2) p{line-height:1.4}
+.out{background:#fff1e4;color:#884512}sup,sub{line-height:0}
+.pos th,.parts td,.parts th{text-align:left}.pos td{vertical-align:top;text-align:left;font-size:9pt;line-height:1.35}.pos td:first-child{width:28px}
+</style></head><body>
+<article><header>Trilemma &nbsp; / &nbsp; Technical report <span>Version 0.9.1-rc.2</span></header>
+<h1>What decides a simulated fraction?</h1>
+<div class="sub">Counting rules, selection and evidence in four working notes</div>
+<div class="by"><b>Trilemma &nbsp; · &nbsp; Software by Koray Öner</b><span>15 December 2026 &nbsp; / &nbsp; Working draft</span></div>
+<div class="top"><strong>Summary.</strong> Arguments that we probably live in a simulation count observers. This report asks how much of such an estimate comes from the counting rule and how much from data. The examples isolate changes in assumptions. They do not estimate a share of variation explained. Two windows that both exhaust the same infinite array of records can name different majority classes (Part I). Conditioning on the existence of a matching observer and then selecting one can put almost all weight on a world that both standard rules call unlikely (Part II). Bell-test counts move the odds between a simulated and a base world only where the two worlds predict different counts (Part III). Resource bounds exclude stated workloads on stated hosts, not the hypothesis (Part IV).</div>
+<h3>How the parts fit</h3>
+<p>Parts I and II compare rules at matched input values. Part III holds the rule fixed and asks what published data can add. Part IV asks whether a stated computation fits a stated host. Each part is a self-contained note with its own page numbers, sources and checks. All rates are stipulated. No part gives a probability that our universe is simulated.</p>
+<table class="parts"><tr><th>Part</th><th>Note</th><th>Question</th><th>Interactive study</th></tr>
+<tr><td>I</td><td>04</td><td>Does counting for longer settle the majority?</td><td>/measure/</td></tr>
+<tr><td>II</td><td>01</td><td>Do the two standard estimates bound a third?</td><td>/research/</td></tr>
+<tr><td>III</td><td>02</td><td>Can Bell-test counts favour a simulated world?</td><td>/quantum/</td></tr>
+<tr><td>IV</td><td>03</td><td>Does a stated quantum workload fit a stated host?</td><td>/limits/</td></tr></table>
+<h3>Reading this report</h3>
+<p>Pages iii and iv extend Parts I and II. Project tests check selected results, including exact and interval calculations. Two printed values in the Neal benchmark remain unmatched (Part II). See docs/VALIDATION.md.</p>
+<footer>Trilemma &nbsp; / &nbsp; Technical report <span>i / iv</span></footer></article>
+<article><header>Trilemma &nbsp; / &nbsp; Technical report <span>Position</span></header>
+<h2>Results and prior work</h2>
+<p>This targeted comparison uses selected sources through 15 December 2026. Finding no earlier statement is not proof that none exists. The verdicts below are ours and have not been reviewed.</p>
+<table class="pos"><tr><th>Part</th><th>Main claim</th><th>Closest prior work</th><th>Verdict</th></tr>
+<tr><td>I</td><td>A snapshot window and an equal-follow-up window can disagree about the majority class in the limit. A condition for reversal is given.</td><td>Cutoff dependence of multiverse measures and the youngness paradox; Guth and Vanchurin (2011); De Simone et al. (2010); Bousso et al. (2011).</td><td>Model result. The dependence is known. The reversal condition for ordinary, simulated and fluctuation records is our construction.</td></tr>
+<tr><td>II</td><td>With distinct exposures, ordering is necessary and sufficient for bracketing across all positive priors. A three-world example breaks the bracket.</td><td>Neal (2006); Brewer, Lewis and Goodman (2026, preprint); Bostrom (2002).</td><td>Model result. The estimator is known. We found no earlier statement of when it leaves the interval.</td></tr>
+<tr><td>III</td><td>A reanalysis of 24,556 published trials. Identical predictions leave the odds unchanged. A change in assumed visibility reverses them.</td><td>Hensen et al. (2015, 2016); Rosenfeld et al. (2017); Hall (2010); Pütz et al. (2014).</td><td>Known. A replication and a likelihood-ratio identity. The contribution is the reproducible package.</td></tr>
+<tr><td>IV</td><td>An integer size threshold for a dense state vector, 567 synthetic scenarios and a recalculated one-litre benchmark.</td><td>Lloyd (2000); Margolus and Levitin (1998); Vazza (2025).</td><td>Known. Standard bounds applied to a stated workload.</td></tr></table>
+<h3>What follows from the verdicts</h3>
+<p>Parts I and II carry the contribution and lead the report. Part I is first because its result needs no anthropic principle at all: the same inputs can give different answers under different windows. Parts III and IV are kept as checks on the empirical and physical sides of the question. They are presented as replication and calculation, not as findings.</p>
+<small>Full references appear at the end of each part. Neal (2006): arXiv:math/0608592. Brewer, Lewis and Goodman: arXiv:2610.22896. Guth and Vanchurin: arXiv:1108.0665. Hall: Phys. Rev. Lett. 105, 250404. Pütz et al.: Phys. Rev. Lett. 113, 190402. Lloyd: Nature 406, 1047. Vazza: Front. Phys. 13, 1561873.<br><br>AI-assisted working draft. No external review or priority claim. Disclosure and reproduction protocol in docs/REVIEW.md.</small>
+<footer>Trilemma &nbsp; / &nbsp; Technical report <span>ii / iv</span></footer></article>
+<article><header>Trilemma &nbsp; / &nbsp; Research supplement <span>Note 04 · Extension</span></header>
+<h2>What the two endpoints miss</h2>
+<p>Give each cohort at least K extra ticks of observation after the launch cutoff. For integer K ≥ 0 count cells with t ≤ T and t + a ≤ T + K. At K = 0 this is the triangle. First let T grow at fixed K. Only then send K to infinity to recover the box <em>limit</em>. These finite windows differ from the box.</p>
+<h3>A bound on the number of majority changes</h3>
+<p>Let s = 1 − p, g &gt; 1, m, λ ≥ 0, and d a nonnegative integer. Normalize by ordinary mass. Define M as fluctuation mass minus the other two masses. A positive M means a strict fluctuation majority.</p>
+<div class="top">M(K) = λ [ Σ<sub>0 ≤ a &lt; K</sub> s<sup>a</sup> + s<sup>K</sup> g / (g − s) ] − 1 − m g<sup>−max(d−K,0)</sup>.</div>
+<p>For age a the eligible fraction of launches is A(T − max(a − K, 0)) / A(T), with A as in Part I. This tends to g<sup>−max(a−K,0)</sup> and is bounded above by it. The geometric tail is summable even for s = 1, so dominated convergence gives the formula. For p &gt; 0 the bracket tends to 1/p. For p = 0 it diverges, and a disabled background remains zero.</p>
+<p>For K &lt; d the forward difference divided by g − 1 is λs<sup>K+1</sup> / (g − s) − m g<sup>K−d</sup>. Its first term cannot increase and the subtracted term cannot decrease. From d onward only the nonnegative first term remains. Thus the margin can rise, fall and rise, with at most three strict sign changes after ignoring ties. At g = 1 every fixed K has the box limit by averaging over launches, including divergent exposure for p = 0.</p>
+<h3>Sharpness · a constructed case outside the grid</h3>
+<p>Set g = 2, m = 10, d = 10, λ = 0.45, p = 0.0001. The first tick of each new sign is marked below. All three changes persist at finite T = 128.</p>
+<div id="lag-figure"></div>
+<p>Across 432 synthetic settings, 353 paths never change sign, 73 change once and six change twice. In all six the strict endpoints agree. Sixteen paths have a sampled tie. We check K = 0 through 10 and the box limit. Since d ≤ 10, the tail is nondecreasing. These are design counts with no population interpretation.</p>
+<small>Reproduce with python replication/followup.py · exact rational comparisons · public/data/followup-v1.csv. This exploratory extension has not been externally reviewed.</small>
+<footer>Trilemma &nbsp; / &nbsp; Technical report <span>iii / iv</span></footer></article>
+<article><header>Trilemma &nbsp; / &nbsp; Research supplement <span>Note 01 · Extension</span></header>
+<h2>When do the endpoints always suffice?</h2>
+<p>Take n finite worlds with distinct exposures 0 &lt; T₁ &lt; … &lt; Tₙ, fixed target shares sᵢ in [0,1] and positive prior weights wᵢ. Use the independent Poisson matches and uniform draw of Part II. Write A for the w-weighted mean of s and B for its wT-weighted mean. These are the SSA and SIA limits. For a common rate r &gt; 0, X is the mean weighted by wᵢ h(Tᵢ), where h(t) = 1 − exp(−rt).</p>
+<div class="top"><strong>Proposition.</strong> X lies between A and B for every positive prior and every r &gt; 0 if and only if the shares are monotone in exposure, in either direction. In fact, for a nonmonotone sequence, any chosen r &gt; 0 admits a violating prior.</div>
+<h3>Proof</h3>
+<p>For increasing shares, h is increasing, so weighting by h raises the mean relative to A. Relative to B the multiplier h(t)/t is decreasing by strict concavity and h(0) = 0. Thus A ≤ X ≤ B. This follows by expanding each covariance into weighted pairwise differences. For decreasing shares the inequalities reverse.</p>
+<p>For necessity, compress adjacent equal shares. A change of direction gives a triple of exposures a &lt; b &lt; c with shares x, y, z and a strict middle peak or valley. In the peak case choose max(x,z) &lt; q &lt; y. Give the triple these relative weights, initially setting all others to zero.</p>
+<div class="top">w₁ = (c − b)/(q − x) &nbsp; &nbsp; w₂ = (c − a)/(y − q) &nbsp; &nbsp; w₃ = (b − a)/(q − z)</div>
+<p>The signed coefficients wᵢ(sᵢ − q) sum to zero, as do their products with exposure. Thus A = B = q. The numerator of X − q after clearing its positive denominator is</p>
+<p style="text-align:center">(c − a) h(b) − (c − b) h(a) − (b − a) h(c) &gt; 0</p>
+<p>by strict concavity. Complementing shares handles a valley. At the chosen rate both gaps are strict. Continuity therefore permits sufficiently small positive weights on all omitted worlds. This proves necessity without selecting a universal size of the perturbation.</p>
+<h3>A check with no floating-point arithmetic</h3>
+<p>For exposures (1,2,3), shares (0,1,0) and weights (1,2,1), both endpoints are 1/2. At r = ln 2 the occurrence weights before applying priors are (1/2, 3/4, 7/8). Hence X = 12/23. This is a statement about all priors collectively. A particular nonmonotone model may still stay inside the interval for its own prior.</p>
+<small>See Part II for the estimator and prior literature. The exact audit (replication/diagnostics.py) checks 1,300 ordered and 1,200 turning triples. The proof is a project derivation pending independent review.</small>
+<footer>Trilemma &nbsp; / &nbsp; Technical report <span>iv / iv</span></footer></article>
+</body></html>

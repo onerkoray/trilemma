@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Trilemma — Bostrom's simulation argument, computed</title>
+    <meta
+      name="description"
+      content="A tested reference implementation of Bostrom's simulation argument, the 2011 patch and Kipping's Bayesian treatment, with a public registry of where people actually stand."
+    />
+    <meta name="author" content="Koray Öner" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/style.css" />
+      <link rel="stylesheet" href="/family.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <header class="kd"><a class="kd-brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="" />Trilemma</a><span class="kd-by">simulation studies</span><nav class="kd-nav" aria-label="Trilemma"><a href="/">Overview</a><a href="/studies/">All studies</a><a href="/lab/">Lab</a><a href="/report.pdf">Report</a></nav><button id="theme" aria-label="Switch theme"><span></span></button></header>
+    <nav class="sections wrap" aria-label="Sections"><a href="#position">Position</a><a href="#registry">Registry</a><a href="#uncertainty">Uncertainty</a><a href="#bug">The 2011 bug</a><a href="#nested">Nested</a><a href="#sources">Sources</a></nav>
+
+    <main class="wrap">
+      <section class="intro">
+        <p><a href="/lab/">← Simulation research lab</a></p>
+        <h1>The ancestor argument</h1>
+        <p class="lede">
+          Explore Bostrom’s observer calculation, its population assumptions and Kipping’s model average.
+          The three claims can overlap. The triangle assigns a single display label using a 1% threshold. A
+          mismatch in the registry records disagreement with that convention.
+        </p>
+        <p class="formula">
+          f<sub>sim</sub> = x / (1 + x),&nbsp;&nbsp; x = f<sub>P</sub> · f<sub>I</sub> · N<sub>I</sub>
+        </p>
+      </section>
+
+      <div id="permalink-banner" class="banner" hidden></div>
+
+      <!-- 1. Position -->
+      <section id="position" class="panel">
+        <div class="panel-head">
+          <span class="num">01</span>
+          <h2>Where do you stand?</h2>
+        </div>
+        <div class="grid-2">
+          <div>
+            <div class="slider" data-key="log10fP">
+              <label
+                >f<sub>P</sub>
+                <span>fraction of civilizations at our stage that reach posthumanity</span></label
+              >
+              <input type="range" min="-100" max="0" step="0.01" value="-2" />
+              <output></output>
+            </div>
+            <div class="slider" data-key="log10fI">
+              <label
+                >f<sub>I</sub>
+                <span>fraction of posthuman civilizations that run ancestor-simulations</span></label
+              >
+              <input type="range" min="-100" max="0" step="0.01" value="-2" />
+              <output></output>
+            </div>
+            <div class="slider" data-key="log10NI">
+              <label>N<sub>I</sub> <span>simulations run by each interested civilization</span></label>
+              <input type="range" min="0" max="100" step="0.01" value="12" />
+              <output></output>
+            </div>
+
+            <details class="derive">
+              <summary>Derive N<sub>I</sub> from physical compute</summary>
+              <div class="derive-grid">
+                <label
+                  >Computer, ops/s <span class="hint">10^x · planetary ≈ 42</span
+                  ><input type="number" id="c-ops" value="42" step="1"
+                /></label>
+                <label
+                  >Share devoted <span class="hint">10^x</span
+                  ><input type="number" id="c-share" value="-6" step="1"
+                /></label>
+                <label
+                  >Years of operation<input type="number" id="c-years" value="1000000" step="1000"
+                /></label>
+                <label
+                  >Brain ops/s <span class="hint">10^x · 14–17</span
+                  ><input type="number" id="c-brain" value="16" step="0.5"
+                /></label>
+                <label
+                  >Humans simulated <span class="hint">10^x</span
+                  ><input type="number" id="c-humans" value="11" step="0.5"
+                /></label>
+                <label>Lifespan, years<input type="number" id="c-life" value="50" step="5" /></label>
+                <label
+                  >Compression <span class="hint">10^x · render only what is observed</span
+                  ><input type="number" id="c-comp" value="0" step="1"
+                /></label>
+              </div>
+              <p class="note" id="c-out"></p>
+              <button type="button" class="btn ghost" id="c-apply">Use this N<sub>I</sub></button>
+            </details>
+          </div>
+
+          <div class="verdict">
+            <svg id="tri" viewBox="0 0 400 360" role="img" aria-label="Trilemma triangle"></svg>
+            <p class="horn-line" id="horn-line"></p>
+            <dl class="kv">
+              <dt>x = f<sub>P</sub>·f<sub>I</sub>·N<sub>I</sub></dt>
+              <dd id="v-x"></dd>
+              <dt>f<sub>sim</sub></dt>
+              <dd id="v-fsim"></dd>
+            </dl>
+            <p class="explain" id="v-explain"></p>
+            <p class="note">
+              Compare this ratio with a base-only alternative at equal prior weights. Assign the simulated
+              observers to <a id="as-local">local environments</a> or to
+              <a id="as-full">complete universes</a>. This choice is additional to the ancestor calculation.
+            </p>
+          </div>
+        </div>
+
+        <form id="stance-form" class="stance">
+          <fieldset>
+            <legend>Which horn do you actually believe?</legend>
+            <label><input type="radio" name="stance" value="1" /> 1 · Almost no one makes it</label>
+            <label><input type="radio" name="stance" value="2" /> 2 · Almost no one simulates</label>
+            <label><input type="radio" name="stance" value="3" /> 3 · We are almost surely simulated</label>
+            <label><input type="radio" name="stance" value="undecided" checked /> Undecided</label>
+          </fieldset>
+          <button class="btn" type="submit">Record my position</button>
+          <p class="note">
+            Your rounded numbers, stance and date become public by link. Nothing about you or your
+            connection is stored. <a href="/privacy.html">Privacy</a>
+          </p>
+          <div id="stance-result" class="result" hidden></div>
+        </form>
+      </section>
+
+      <!-- 2. Registry -->
+      <section id="registry" class="panel">
+        <div class="panel-head">
+          <span class="num">02</span>
+          <h2>What people say vs. what their numbers say</h2>
+        </div>
+        <p class="lede-s">
+          Every recorded position is checked: does the horn someone claims match the horn their own
+          estimates imply?
+        </p>
+        <div id="stats" class="stats"><p class="note">Loading…</p></div>
+      </section>
+
+      <!-- 3. Uncertainty -->
+      <section id="uncertainty" class="panel">
+        <div class="panel-head">
+          <span class="num">03</span>
+          <h2>If you are unsure of the numbers</h2>
+        </div>
+        <p class="lede-s">
+          Give each quantity a range of orders of magnitude. Each draw is one possible world. How you turn
+          those worlds into a credence is a separate choice — and it matters.
+        </p>
+        <div class="presets" id="presets">
+          <button type="button" class="chip" data-preset="agnostic">Agnostic</button>
+          <button type="button" class="chip" data-preset="optimist">Bostrom-ish</button>
+          <button type="button" class="chip" data-preset="filter">Hard filter</button>
+        </div>
+        <div class="ranges">
+          <label
+            ><span class="rl">log<sub>10</sub> f<sub>P</sub></span
+            ><input type="number" id="r-fp-lo" step="1" /><span>to</span
+            ><input type="number" id="r-fp-hi" step="1"
+          /></label>
+          <label
+            ><span class="rl">log<sub>10</sub> f<sub>I</sub></span
+            ><input type="number" id="r-fi-lo" step="1" /><span>to</span
+            ><input type="number" id="r-fi-hi" step="1"
+          /></label>
+          <label
+            ><span class="rl">log<sub>10</sub> N<sub>I</sub></span
+            ><input type="number" id="r-ni-lo" step="1" /><span>to</span
+            ><input type="number" id="r-ni-hi" step="1"
+          /></label>
+          <button type="button" class="btn" id="r-run">Run 20,000 worlds</button>
+        </div>
+        <p class="error" id="r-error" hidden></p>
+        <div class="grid-2 mc-out" id="mc-out" hidden>
+          <div>
+            <div class="rules">
+              <div class="rule">
+                <h3>SSA</h3>
+                <p class="big" id="mc-ssa"></p>
+                <p class="note">
+                  Bostrom's rule: you are a random observer of whichever world is actual. Average of f<sub
+                    >sim</sub
+                  >
+                  over worlds.
+                </p>
+              </div>
+              <div class="rule">
+                <h3>SIA</h3>
+                <p class="big" id="mc-sia"></p>
+                <p class="note">
+                  Self-indication: worlds with more observers like you are likelier to be yours. Σx /
+                  Σ(1+x). Exact under independent log-uniform draws and equal base sizes. Sample estimate
+                  <span id="mc-estimate"></span>.
+                </p>
+              </div>
+            </div>
+            <h3 class="sub">Which horn each world lands on</h3>
+            <div id="mc-horns" class="hbar"></div>
+            <h3 class="sub">What drives x <span class="note">(Spearman ρ with log x)</span></h3>
+            <div id="mc-sens"></div>
+          </div>
+          <div>
+            <h3 class="sub">Distribution of log<sub>10</sub> x</h3>
+            <svg id="mc-hist" viewBox="0 0 420 220"></svg>
+            <p class="note">
+              Shaded band: −2 &lt; log<sub>10</sub> x &lt; 2, approximate middle region. Left of it: horns
+              1–2. Right: horn 3.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. 2011 bug -->
+      <section id="bug" class="panel">
+        <div class="panel-head">
+          <span class="num">04</span>
+          <h2>The bug in the 2003 formula</h2>
+        </div>
+        <p class="lede-s">
+          Bostrom &amp; Kulczycki (2011) showed the original formula uses population <em>averages</em>. If
+          civilizations that simulate are much smaller than those that don't, the averaged formula says
+          "almost all observers are simulated" while the true count says almost none are in this two-class
+          example. Their first patch assumes the gap is bounded (the appendix uses 10<sup>6</sup>).
+        </p>
+        <div class="grid-2">
+          <div>
+            <div class="slider" data-bug="q">
+              <label
+                >Share of civilizations that simulate <span>log<sub>10</sub> q</span></label
+              ><input type="range" min="-6" max="0" step="0.1" value="-1" /><output></output>
+            </div>
+            <div class="slider" data-bug="N">
+              <label
+                >Simulations each of them runs <span>log<sub>10</sub> N</span></label
+              ><input type="range" min="0" max="20" step="0.1" value="4" /><output></output>
+            </div>
+            <div class="slider" data-bug="ratio">
+              <label
+                >Population of non-simulators ÷ simulators
+                <span>log<sub>10</sub> (H<sub>n</sub>/H<sub>s</sub>)</span></label
+              ><input type="range" min="-6" max="24" step="0.1" value="12" /><output></output>
+            </div>
+          </div>
+          <div class="compare">
+            <div>
+              <h3>2003 formula (averages)</h3>
+              <p class="big" id="bug-naive"></p>
+            </div>
+            <div>
+              <h3>Exact count</h3>
+              <p class="big" id="bug-exact"></p>
+            </div>
+            <p class="explain" id="bug-explain"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Nested -->
+      <section id="nested" class="panel">
+        <div class="panel-head">
+          <span class="num">05</span>
+          <h2>Nested simulations and Kipping's 50% ceiling</h2>
+        </div>
+        <p class="lede-s">
+          Kipping (2020) collapses horns 1 and 2 into one hypothesis (no conscious simulations,
+          H<sub>P</sub>) and sets it against horn 3 (H<sub>S</sub>) with equal priors. Under H<sub>S</sub>,
+          base reality spawns λ simulations, each of which is itself parous with probability p, down to
+          depth G. With equal priors and finite counts the unconditional share stays below ½. A different
+          prior changes this bound. The two conditional rows refer to lifetime reproductive status.
+        </p>
+        <div class="grid-2">
+          <div>
+            <div class="slider" data-kip="lambda">
+              <label>λ <span>simulations per parous reality (log slider)</span></label
+              ><input type="range" min="0.2" max="9" step="0.1" value="1" /><output></output>
+            </div>
+            <div class="slider" data-kip="p">
+              <label>p <span>chance a simulated reality makes its own</span></label
+              ><input type="range" min="0" max="1" step="0.01" value="0.3" /><output></output>
+            </div>
+            <div class="slider" data-kip="G">
+              <label>G <span>maximum depth (finite compute)</span></label
+              ><input type="range" min="2" max="60" step="1" value="8" /><output></output>
+            </div>
+            <div class="slider" data-kip="prior">
+              <label>P(H<sub>S</sub>) <span>prior on horn 3; Kipping uses ½</span></label
+              ><input type="range" min="0.01" max="0.99" step="0.01" value="0.5" /><output></output>
+            </div>
+            <svg id="kip-gens" viewBox="0 0 420 160"></svg>
+            <p class="note">Realities per generation, log scale.</p>
+          </div>
+          <table class="kip-table">
+            <tbody>
+              <tr>
+                <th>Simulated realities N<sub>sim</sub></th>
+                <td id="k-n"></td>
+              </tr>
+              <tr>
+                <th>P(sim | H<sub>S</sub>) <span class="note">"billion to one" reasoning</span></th>
+                <td id="k-hs"></td>
+              </tr>
+              <tr>
+                <th>P(sim) <span class="note">model-averaged</span></th>
+                <td id="k-p"></td>
+              </tr>
+              <tr>
+                <th>P(sim | never produces children)</th>
+                <td id="k-null"></td>
+              </tr>
+              <tr>
+                <th>P(sim | produces children)</th>
+                <td id="k-par"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 6. Sources -->
+      <section id="sources" class="panel">
+        <div class="panel-head">
+          <span class="num">06</span>
+          <h2>Sources and notes</h2>
+        </div>
+        <ol class="refs">
+          <li>
+            Bostrom, N. (2003). Are You Living in a Computer Simulation?
+            <i>Philosophical Quarterly</i> 53(211), 243–255.
+            <a href="https://simulation-argument.com/simulation.pdf">pdf</a>
+          </li>
+          <li>
+            Bostrom, N. &amp; Kulczycki, M. (2011). A Patch for the Simulation Argument.
+            <i>Analysis</i> 71(1), 54–61. <a href="https://simulation-argument.com/patch.pdf">pdf</a>
+          </li>
+          <li>
+            Kipping, D. (2020). A Bayesian Approach to the Simulation Argument. <i>Universe</i> 6(8), 109.
+            <a href="https://arxiv.org/abs/2008.12254">arXiv:2008.12254</a>
+          </li>
+          <li>
+            Wehr, R. D. (2017). Correcting Errors in the Bostrom/Kulczycki Simulation Arguments.
+            <a href="https://philarchive.org/rec/ROBCEI-2">PhilArchive</a>
+          </li>
+          <li>
+            Bostrom, N. (2002).
+            <i>Anthropic Bias: Observation Selection Effects in Science and Philosophy</i>. Routledge.
+          </li>
+        </ol>
+        <h3 class="sub">Notes on the arithmetic</h3>
+        <ul class="notes">
+          <li>
+            Bostrom (2003) writes 100 billion humans × 50 years × 30 million s/yr × 10<sup>14</sup>–10<sup
+              >17</sup
+            >
+            ops/s ≈ 10<sup>33</sup>–10<sup>36</sup> operations. The product as written is
+            1.5·10<sup>34</sup>–1.5·10<sup>37</sup>, one order higher. The one-millionth test requires fewer
+            than 10<sup>36</sup> operations. The calculator uses a Julian year.
+          </li>
+          <li>
+            Horn assignment uses a stated convention (ε = 0.01): horn 3 if f<sub>sim</sub> ≥ 0.99; horns 1/2
+            if f<sub>sim</sub> ≤ 0.01, attributed to whichever of f<sub>P</sub>, f<sub>I</sub> contributes
+            the larger log deficit; otherwise none.
+          </li>
+          <li>
+            The SIA figure assumes equal base populations across hypotheses. Kipping's model is implemented
+            as exact finite sums; tests cover Eqs. 1 and 22 and growing-tree limits in Eqs. 7–8 and 27.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="wrap kd-foot"><span class="kd-by">Built by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></span><span>Trilemma 0.9.1-rc.2 · MIT · code</span><a href="/methods.html">Methods &amp; API</a><a href="/privacy.html">Privacy</a><a href="/studies/">All studies</a><a href="https://github.com/onerkoray">GitHub profile</a><a class="push" href="https://oss.korayoner.dev/">More projects</a></footer>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

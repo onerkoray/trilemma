@@ -1,0 +1,30 @@
+{
+  "version": "0.2.0",
+  "model": "tree",
+  "input": {
+    "G": 3,
+    "lambda": 2,
+    "p": 0.5
+  },
+  "result": {
+    "distribution": [
+      {
+        "n": 2,
+        "mass": 0.25
+      },
+      {
+        "n": 4,
+        "mass": 0.5
+      },
+      {
+        "n": 6,
+        "mass": 0.25
+      }
+    ],
+    "mean": 4,
+    "worldFirst": 0.780952380952381,
+    "observerFirst": 0.8,
+    "gap": 0.01904761904761909,
+    "variance": 2
+  }
+}

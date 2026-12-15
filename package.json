@@ -1,0 +1,21 @@
+{
+  "name": "trilemma",
+  "version": "0.9.1-rc.2",
+  "description": "A comparative simulation hypothesis lab for cosmological measures, computational limits, Bell-test replication, observer selection, likelihoods, finite trees, recursive populations and physical bounds.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Koray \u00d6ner",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "verify": "node scripts/check.mjs",
+    "test": "node --test test/*.test.mjs",
+    "dev": "node scripts/dev.mjs",
+    "deploy": "npx wrangler deploy",
+    "db:migrate": "npx wrangler d1 migrations apply trilemma --remote",
+    "replay": "node scripts/replay.mjs",
+    "atlas": "node scripts/atlas.mjs",
+    "reference": "python replication/reference.py && python replication/selection.py && python replication/bell.py && python replication/limits.py && python replication/measure.py && python replication/followup.py && python replication/diagnostics.py"
+  }
+}

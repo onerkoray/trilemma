@@ -1,0 +1,84 @@
+{
+  "version": "0.5.0",
+  "model": "bell",
+  "input": {
+    "run": "delft-1",
+    "ppm": 0,
+    "visibility": 0.8,
+    "simLocal": 0,
+    "baseLocal": 0,
+    "prior": 0.5
+  },
+  "result": {
+    "dataset": "bell-v1",
+    "doi": "10.1038/nature15759",
+    "reference": {
+      "n": 245,
+      "wins": 196,
+      "blocks": [
+        {
+          "state": "−",
+          "cells": [
+            {
+              "input": "00",
+              "trials": 67,
+              "equal": 53,
+              "require": "same",
+              "wins": 53
+            },
+            {
+              "input": "01",
+              "trials": 45,
+              "equal": 39,
+              "require": "same",
+              "wins": 39
+            },
+            {
+              "input": "10",
+              "trials": 60,
+              "equal": 50,
+              "require": "same",
+              "wins": 50
+            },
+            {
+              "input": "11",
+              "trials": 73,
+              "equal": 19,
+              "require": "different",
+              "wins": 54
+            }
+          ],
+          "S": 2.4615416070333263
+        }
+      ],
+      "gameScore": 2.4000000000000004,
+      "id": "delft-1",
+      "crossingPpm": 3301,
+      "reported": "0.039",
+      "ppm": 0,
+      "referenceTail": 0.0390776713896572,
+      "idealTail": 0.0390776713896572
+    },
+    "cap": 0.75,
+    "tail": 0.0390776713896572,
+    "comparison": {
+      "q": 0.7828427124746191,
+      "localVsQuantumLog10": -0.6510825175069109,
+      "log10BF": 0,
+      "posterior": {
+        "value": 0.5,
+        "log10Odds": 0
+      },
+      "range": [
+        {
+          "value": 0.18254891537179624,
+          "log10Odds": -0.6510825175069109
+        },
+        {
+          "value": 0.8174510846282037,
+          "log10Odds": 0.6510825175069109
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,49 @@
+# Changelog
+
+## 0.9.1-rc.2 · unpublished
+
+Add the converse for universal bracketing, 2,500 exact triples, a printed-input reconstruction of Lloyd and an interval diagnostic for Neal. Align the logo, navigation and authorship metadata with the project family. Retain all model outputs and export schemas.
+
+## 0.9.1-rc.1 · unpublished
+
+Add a proof and exact audit of delayed cutoffs, clarify the evidence and scope of the four notes, and run grid checks in CI. The browser engines and JSON schemas are unchanged.
+
+All dates are 2026.
+
+## 0.9.0 · 15 December
+
+- **Position.** Each note's main claim was checked against the literature. Notes 04 and 01 are partly new; notes 02 and 03 are a replication and a calculation. The verdicts and sources are in [docs/POSITION.md](docs/POSITION.md). Notes 01, 02 and 03 now cite the closest prior work found (Brewer, Lewis and Goodman 2026; Hall 2010 and Pütz et al. 2014; Vazza 2025).
+- **Focus.** The home page asks one question and shows three studies with figures computed by the engines in the browser. The fourteen-study directory moved to `/studies/`; old `/#study=` links redirect there.
+- **Report.** `public/report.pdf` binds the four notes, led by the two partly new results, with a summary and a position page. `scripts/report.py` builds it.
+- **Interface.** The ancestor-argument page uses the family palette inside as well: horn colours (amber, green, indigo) checked for colour-vision separation on both themes, indigo controls and buttons, and no light-only fills in the dark theme. Every page shares one navigation: Overview, All studies, Lab, Report.
+
+No model changed. Exports keep schema 0.7.0 and every earlier export replays. Prepared with Claude (Anthropic).
+
+## 0.8.0 · 14 December
+
+- **Privacy.** The position registry no longer stores a salted IP digest. Migration 0002 drops the column and its index. Writes share one limit of 20 per minute through Cloudflare's rate limiting binding, with a fixed key, so the application never reads the client address. No `IP_SALT` secret is needed. A [privacy page](public/privacy.html) states what is stored, retention and deletion.
+- **Interface.** The lab, Bell, note 01, ancestor-argument and methods pages use the korayoner.dev family top bar, palette, typefaces and footer, like the study directory. All pages follow the system theme until a reader chooses one. The decorative orbit drawing and its code were removed.
+- **README.** One narrative and a study table. Local links no longer point to 127.0.0.1.
+- **CI.** GitHub Actions are pinned to commit SHAs.
+
+No model changed. Exports keep schema 0.7.0 and every earlier export replays.
+
+## 0.7.0 · 14 December
+
+- Research note 04: counting observers at infinity, 432 settings and an independent Python grid audit.
+
+## 0.6.0 · 14 December
+
+- Research note 03: computational limits, 567 scenarios and the one-litre benchmark of Lloyd (2000).
+
+## 0.5.0 · 14 December
+
+- Research note 02: Bell-test replication from published aggregates of six runs.
+
+## 0.4.0 · 14 December
+
+- Research note 01: when the middle wins, with numerical enclosures.
+
+## 0.3.0 and earlier
+
+- Selection atlas, observer models, evidence, branching, recursion and physics experiments; the ancestor-argument page and position registry.

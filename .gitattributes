@@ -1,0 +1,4 @@
+* -text
+# Preserve release checksums across Windows and Linux checkouts.
+*.pdf binary
+*.woff2 binary

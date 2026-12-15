@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite this software, the original theoretical sources and the assumptions in your JSON export."
+title: "Trilemma. Comparative models of the simulation hypothesis"
+type: software
+authors:
+  - family-names: "Öner"
+    given-names: "Koray"
+    orcid: "https://orcid.org/0009-0005-8730-3577"
+version: "0.9.1-rc.2"
+license: MIT
+keywords:
+  - simulation hypothesis
+  - observation selection
+  - Bayesian inference
+  - computational physics
+  - philosophy of science
+  - Bell inequalities
+  - quantum information
+  - physical limits of computation
+  - cosmological measure problem

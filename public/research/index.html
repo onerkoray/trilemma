@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="Koray Öner" />
+    <title>Observer selection · Trilemma research</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="note.css" />
+      <link rel="stylesheet" href="/family.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <a href="#work" class="skip">Skip to experiment</a>
+    <header class="kd"><a class="kd-brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="" />Trilemma</a><span class="kd-by">simulation studies</span><nav class="kd-nav" aria-label="Trilemma"><a href="/">Overview</a><a href="/studies/">All studies</a><a href="/lab/">Lab</a><a href="/report.pdf">Report</a></nav><button id="theme" aria-label="Switch theme"><span></span></button><button id="copy">Share setup</button></header>
+    <div class="sky">
+      <div class="wrap top">
+        <div class="lead">
+          <div class="eyebrow">Research note 01 &nbsp; · &nbsp; Working paper</div>
+          <h1>When the middle wins</h1>
+          <p>
+            Two ways of sampling observers can both put a simulated universe below 1%. A third rule can put
+            it above 98% in the very same model.
+          </p>
+        </div>
+        <div class="files">
+          <a href="/paper.pdf">Read the paper · PDF</a
+          ><a href="/data/enclosures-v1.json">Numerical bounds · JSON</a>
+        </div>
+      </div>
+    </div>
+    <main class="wrap" id="work">
+      <div class="notice" id="status" role="status"></div>
+      <section>
+        <div class="eyebrow">01 &nbsp; / &nbsp; Model comparison</div>
+        <h2>Can two estimates bracket the third?</h2>
+        <p>
+          In the default case, each world contains one base observer. B adds a million observers in full
+          simulated universes. C adds a trillion in local simulations. Only a full simulation counts towards
+          the target. All observers have the same rate of matching your data.
+        </p>
+        <div class="bench">
+          <div class="panel">
+            <label
+              >Worlds<select id="mode">
+                <option value="peak">A + B + C · Local copies in C</option>
+                <option value="pair">A + B · Remove C</option>
+                <option value="ordered">A + B + C · Full copies in C</option>
+              </select></label
+            >
+            <label
+              >Log₁₀ match rate <output id="r"></output
+              ><input type="range" id="rarity" min="-16" max="0" step=".01" value="-6"
+            /></label>
+            <label
+              >Log₁₀ prior B / A <output id="b"></output
+              ><input type="range" id="logB" min="-6" max="0" step=".1" value="-2"
+            /></label>
+            <label id="cRow"
+              >Log₁₀ prior C / A <output id="c"></output
+              ><input type="range" id="logC" min="-9" max="0" step=".1" value="-4"
+            /></label>
+            <div class="actions">
+              <button id="reset">Reset</button><button id="save">JSON ↓</button
+              ><button id="csv">Curve ↓</button>
+            </div>
+          </div>
+          <div class="viz">
+            <div class="stats" aria-live="polite">
+              <div>World first · SSA<strong id="ssa"></strong></div>
+              <div>Pool first · SIA<strong id="sia"></strong></div>
+              <div>Existence + copy<strong id="ex"></strong></div>
+            </div>
+            <svg
+              viewBox="0 0 660 243"
+              role="img"
+              aria-label="Full-simulation share by log match rate"
+              id="chart"
+            ></svg>
+            <p id="message1"></p>
+            <a id="open" href="/#selection">Inspect this world table in Selection →</a>
+          </div>
+        </div>
+        <details>
+          <summary>Why the two limits can fail to bracket a result</summary>
+          <p>
+            In the default case, a random world is usually A. A random observer is usually in C. If we
+            condition on at least one match, B and C can both be nearly certain to contain a match, while A
+            is very unlikely to have one. B then wins by prior weight. We sample one match uniformly inside
+            the selected world.
+          </p>
+          <p>
+            If target share increases with population, the curve must fall or stay flat as the rate rises.
+            With only two worlds it must be monotone in one direction. The paper proves both results and
+            gives a derivative test for the unique peak in the three-world example.
+          </p>
+        </details>
+        <p class="fine">
+          Synthetic illustration. The fixed benchmark peaks between 0.989543462706 and 0.989543462708. Only
+          the default case has verified numerical bounds. Editable results use floating-point calculations.
+        </p>
+      </section>
+      <section id="cycles">
+        <div class="eyebrow">02 &nbsp; / &nbsp; Published model</div>
+        <h2>Someone sees red. Do you?</h2>
+        <p>
+          Compare two theories with equal prior odds. In the first, every cycle is red. In the second, only
+          some are red. Each cycle independently contains one observer with probability p. The data are that
+          an observer exists and sees red.
+        </p>
+        <div class="bench">
+          <div class="panel">
+            <label
+              >Cycles <output id="n"></output><input type="range" id="cyclesN" min="2" max="100" value="12"
+            /></label>
+            <label
+              >Red in the mixed theory <output id="k"></output
+              ><input type="range" id="red" min="1" max="11" value="3"
+            /></label>
+            <label
+              >Occupancy p <output id="pNow"></output
+              ><input type="range" id="p" min=".01" max="1" step=".01" value=".4"
+            /></label>
+            <div class="actions"><button id="reset2">Reset</button><button id="save2">JSON ↓</button></div>
+          </div>
+          <div class="viz">
+            <h3>Posterior for the all-red theory</h3>
+            <div id="bars"></div>
+            <p>
+              Sampling from red observers requires at least one red observer. Sampling from all observers
+              also makes the fraction of red cycles relevant. As occupancy increases, existence alone can
+              lose its power to distinguish the theories.
+            </p>
+            <a href="https://arxiv.org/pdf/0906.0042#page=6"
+              >Srednicki &amp; Hartle · Section V, equations 5.5 and 5.8</a
+            >
+          </div>
+        </div>
+        <p class="fine">
+          The equations are from the paper. The interactive settings are illustrative. Both joint
+          likelihoods are checked by enumerating occupancy patterns on small systems.
+        </p>
+      </section>
+      <section id="audit">
+        <div class="eyebrow">03 &nbsp; / &nbsp; Replication audit</div>
+        <h2>Which printed digits survive?</h2>
+        <p>
+          Under the Gaussian log model in Research Note 01, our calculations reproduce six of eight means in
+          Neal’s interference example. The remaining two intervals lie wholly outside the rounding bins. The
+          cause remains unresolved.
+        </p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Eight enclosures">
+          <table>
+            <thead>
+              <tr>
+                <th>Volume</th>
+                <th>Mean</th>
+                <th>Printed</th>
+                <th>Lower bound</th>
+                <th>Upper bound</th>
+                <th>Rounding bin</th>
+              </tr>
+            </thead>
+            <tbody id="bounds"></tbody>
+          </table>
+        </div>
+        <p class="fine">
+          These are numerical enclosures for fixed assumptions. They do not measure uncertainty in the
+          model. The decimal comparison uses a half-width of 0.0005.
+        </p>
+        <div class="actions">
+          <a href="/#neal">Explore interference →</a
+          ><a href="https://arxiv.org/pdf/math/0608592#page=40">2006 preprint</a
+          ><a href="https://glizen.com/radfordneal/ftp/anth2.pdf#page=40">Revised text</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap kd-foot"><span class="kd-by">Built by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></span><span>Trilemma 0.9.1-rc.2 · MIT · code</span><a href="/methods.html">Methods &amp; API</a><a href="/privacy.html">Privacy</a><a href="/studies/">All studies</a><a href="https://github.com/onerkoray">GitHub profile</a><a class="push" href="https://oss.korayoner.dev/">More projects</a></footer>
+    <script type="module" src="note.js"></script>
+  </body>
+</html>

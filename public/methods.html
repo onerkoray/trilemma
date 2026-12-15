@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Koray Öner" />
+    <link rel="icon" href="/favicon.svg" />
+    <title>Methods and API · Trilemma</title>
+    <link rel="stylesheet" href="/lab.css" />
+    <style>
+      .wrap {
+        max-width: 850px;
+      }
+      .read {
+        margin: 20px auto;
+      }
+      .read p {
+        font-size: 16px;
+      }
+      h2 {
+        font-size: 34px;
+      }
+      .read h3 {
+        margin-top: 22px;
+      }
+      .read code {
+        font-size: 14px;
+      }
+      pre {
+        background: #f0f4f3;
+        padding: 15px;
+      }
+    </style>
+      <link rel="stylesheet" href="/family.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <header class="kd"><a class="kd-brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="" />Trilemma</a><span class="kd-by">simulation studies</span><nav class="kd-nav" aria-label="Trilemma"><a href="/">Overview</a><a href="/studies/">All studies</a><a href="/lab/">Lab</a><a href="/report.pdf">Report</a></nav><button id="theme" aria-label="Switch theme"><span></span></button></header>
+    <main class="wrap" id="guide">
+      <section class="card read">
+        <div class="eyebrow">Technical reference · 0.9.1-rc.2</div>
+        <h2>What the lab can estimate</h2>
+        <p>
+          The lab compares observer sampling under finite assumptions and limiting record shares under
+          explicit counting rules. There is no measured frequency of simulated universes in these inputs.
+          World models are hypothetical. The Bell study uses published aggregate measurements. The interface
+          keeps observer sampling, physical possibility and philosophical interpretation separate.
+        </p>
+        <p>
+          <a href="#atlas">Atlas</a> · <a href="#selection">Selection</a> ·
+          <a href="#neal">Replication</a> · <a href="#compare">Observers</a> ·
+          <a href="#tree">Branching</a> · <a href="#cascade">Recursion</a> ·
+          <a href="#resources">Physics</a> · <a href="#limits">Computational limits</a> ·
+          <a href="#measure">Counting observers</a> · <a href="#bell">Bell tests</a> ·
+          <a href="#api">API</a>
+        </p>
+      </section>
+      <section class="card read" id="atlas">
+        <h2>Reading the disagreement atlas</h2>
+        <p>
+          A is a base-only world with one eligible unit. The alternative B has three kinds of observer mass.
+          The horizontal axis is the base-10 log of B’s prior odds relative to A. The vertical axis is the
+          log of B’s full-universe mass. A unit must have the same interpretation in every row. The default
+          target is an observer in a fully simulated universe. “Any simulation” also includes local-only
+          simulations.
+        </p>
+        <p>
+          The color shows the largest minus the smallest of the three model answers. An amber dot requires
+          the threshold to lie strictly between the answers, with a tolerance of 10⁻¹² on either side. A
+          cell can have substantial dispersion without crossing the chosen threshold. Use the arrow keys to
+          change the active cell. Follow its explanation link for a world-by-world breakdown.
+        </p>
+        <p>
+          The complete grid crosses 13 prior values, 13 full masses, 3 base masses, 3 local masses, 5 memory
+          rates and 3 relative full rates. There are 22,815 combinations. The 169 cells currently displayed
+          form a single slice. All scenarios use full eligibility and a local multiplier of one. Reweighting
+          the grid would change the fraction of threshold crossings. It contains no survey, physical
+          observations or probability distribution over true models.
+        </p>
+        <p>
+          <a href="/#atlas">Atlas</a> · <a href="/data/selection-v1.csv" download>Complete grid</a> ·
+          <a href="/data/selection-v1.json" download>Axes and checksum</a>
+        </p>
+      </section>
+      <section class="card read" id="selection">
+        <h2>Sampling and existence</h2>
+        <p>
+          Fix one memory description before comparing worlds. No personal memory is entered. We model an
+          abstract rate of matches to that description. Let nᵢₖ be eligible masses for branch i and class k.
+          The eligibility switch is defined in <a href="#compare">Alternative worlds</a>. Let mₖ be relative
+          rates, with m₍base₎ = 1. The common scale r is a rate per eligible unit. A Poisson process can
+          produce multiple matches per unit of exposure.
+        </p>
+        <p><code>Tᵢ = Σₖ nᵢₖ &nbsp; · &nbsp; Mᵢ = Σₖ nᵢₖ mₖ &nbsp; · &nbsp; μᵢ = r Mᵢ</code></p>
+        <p>
+          Use independent Poisson counts by class with means r nᵢₖ mₖ. In a given branch the share of
+          matches of class k is sᵢₖ = nᵢₖ mₖ / Mᵢ. When at least one match exists, a uniformly chosen match
+          has that same class distribution. The three alternatives below differ in how they weight branches.
+          Normalize each column of weights to sum to one before averaging the within-branch shares.
+        </p>
+        <table>
+          <thead>
+            <tr>
+              <th>Rule</th>
+              <th>Branch weight</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>SSA with a match mark</td>
+              <td>πᵢ Mᵢ / Tᵢ</td>
+            </tr>
+            <tr>
+              <td>SIA with a match mark</td>
+              <td>πᵢ Mᵢ</td>
+            </tr>
+            <tr>
+              <td>Existence update</td>
+              <td>πᵢ [1 − exp(−μᵢ)]</td>
+            </tr>
+          </tbody>
+        </table>
+        <p>
+          The first two rules weight sampled units by relative match intensity. With equal rates they
+          reproduce the original SSA and SIA endpoints in the absence of other evidence. The third asks
+          whether a branch contains any match at all. It is inspired by
+          <a href="https://arxiv.org/abs/math/0608592">Neal’s full non-indexical conditioning</a>. The
+          finite Poisson process and the subsequent rule for choosing a copy are Trilemma assumptions. An
+          existence update alone yields world weights. See also
+          <a href="https://arxiv.org/abs/0906.0042">Srednicki and Hartle</a> on distributions over copies.
+        </p>
+        <p>
+          As r approaches zero the occurrence factor approaches rMᵢ, recovering the pooled rule after
+          normalization. When all branches have a large expected count, their existence weights approach the
+          prior. The two limiting cases need not bound results at intermediate scales. The rate scale
+          depends on the chosen exposure unit. Multiplying every exposure by a common factor and dividing r
+          by the same factor preserves all three answers.
+        </p>
+        <h3>Allowing different copy choices</h3>
+        <p>
+          For target intensity uᵢ and all other intensity vᵢ in a branch, the target is unavoidable only
+          when it has a match and no other class does. It is available whenever it has a match. Let Z = Σᵢ
+          πᵢ [1 − exp(−uᵢ−vᵢ)]. The lower and upper target shares are
+        </p>
+        <p>
+          <code>L = Σᵢ πᵢ [1 − exp(−uᵢ)] exp(−vᵢ) / Z<br />U = Σᵢ πᵢ [1 − exp(−uᵢ)] / Z</code>
+        </p>
+        <p>
+          The bounds are attained by avoiding or favoring the target whenever possible. They allow a
+          selector to see which classes are present, under independent Poisson counts. They are conditional
+          model bounds. They carry no confidence level. The plot shows 81 log-spaced rate settings, with the
+          shaded region for the full target only. Exact numbers for the selected rate are computed
+          separately.
+        </p>
+        <h3>Accounting for a difference</h3>
+        <p>
+          The contribution of branch i to the difference from SSA is 100 × (updated weight − SSA weight) ×
+          sᵢ,full in percentage points. Summing gives the change in the full share. These terms describe
+          reweighting, without a causal interpretation. The optional gate uses separate on and off branches.
+          The matrix combines those branches for each world.
+        </p>
+        <p><a href="/#selection">Open the comparison</a></p>
+      </section>
+      <section class="card read" id="neal">
+        <h2>Recalculating Neal’s interference model</h2>
+        <p>
+          See Radford M. Neal,
+          <a href="https://arxiv.org/pdf/math/0608592#page=38"
+            >preprint v1, Section 7.1, equations 23–29, printed pages 38–41</a
+          >. This example is about extraterrestrial interference and selection effects. Trilemma uses it to
+          check a published calculation outside the ancestor argument.
+        </p>
+        <p>
+          Take independent Gaussian log₁₀ p and log₁₀ f with standard deviations a = 1.25 and b = 0.75 and
+          means summing to zero. Each total contains an independent additive log component with mean −1 and
+          standard deviation c = 0.2. The factor-level target is the arithmetic posterior mean after
+          weighting the joint distribution by p exp(−Vpf). As in the benchmark, the lognormal approximation
+          is untruncated. A lognormal variable has no hard upper bound at one.
+        </p>
+        <p>
+          Write h = ln 10. The factor p shifts the mean of the log sum by a²h. Define Z(d) as the
+          expectation of exp(−V × 10ʸ) for normal Y of mean a²h + d and variance a² + b². With K = 0.1
+          exp(c²h²/2), the tilted Gaussian moment identities give
+        </p>
+        <p>
+          <code>E[f₁ | match] = K Z(c²h) / Z(0)<br />E[p₁ | match] = exp(c²h²) E[f₁ | match]</code>
+        </p>
+        <p>
+          The browser integrates over ±12 Gaussian standard deviations using Simpson’s rule with 2,048
+          subintervals for live settings and 4,096 for the fixed comparison. The Python check instead
+          evaluates a 440 × 440 midpoint grid over the original two log variables and uses conditional
+          lognormal moments. The resolution diagnostic is the difference between 1,024 and 2,048
+          subintervals. It only checks agreement across these two resolutions.
+        </p>
+        <p>
+          Six of the eight published means agree to the printed three decimals. For V = 1 and 10, the f₁
+          values differ. The package records both sets. The original calculation procedure, numerical error
+          and reporting conventions cannot be distinguished from the printed values alone.
+        </p>
+        <p><a href="/#neal">View the benchmark</a></p>
+      </section>
+      <section id="compare" class="card read">
+        <h2>Alternative worlds</h2>
+        <p>
+          Let i label an uncentred world model and k one of three mutually exclusive locations inside it. B
+          represents a base observer, F an observer in a simulated universe and L a simulated mind with a
+          partial environment. Use one consistent unit throughout, such as observer moments satisfying the
+          same selection criteria. A model can include all three. A model containing F observers may also
+          contain an unsimulated host population.
+        </p>
+        <p>
+          Each row supplies log₁₀ weights [w, B, F, L]. Exponentiate the entries before using the equations
+          below. Null means zero mass and 0 means one unit. Divide the prior weights by their sum to get π.
+          An absent simulation class stays absent. Base mass must be positive. The lab assumes all eligible
+          units are exchangeable within each class.
+        </p>
+        <p>
+          <code
+            >Tᵢ = Bᵢ + Fᵢ + Lᵢ<br />Jᵢₖ = πᵢ Tᵢ^(α−1) nᵢₖ P(D | k)<br />P(k | D, α) = Σᵢ Jᵢₖ / Σᵢⱼ Jᵢⱼ</code
+          >
+        </p>
+        <p>
+          α = 0 first samples a world, then a uniform observer (the SSA implementation). α = 1 weights
+          worlds by eligible size before sampling (the SIA implementation). Intermediate α is an original
+          sensitivity parameter. Other reference classes, weighting schemes and full non-indexical
+          conditioning are possible. In a single world without evidence both endpoints coincide.
+        </p>
+        <h3>Two consciousness assumptions</h3>
+        <p>
+          Fraction replaces F and L by qF and qL before calculating T. Gate splits each world into a branch
+          of weight q with both simulated populations and another of weight 1 − q with neither. This is a
+          shared uncertainty about simulated consciousness, independent of the initial model. Neither option
+          resolves the underlying philosophy of mind.
+        </p>
+        <h3>Prior envelope</h3>
+        <p>
+          Multiply each original unnormalised weight by a factor in [10⁻ʷ, 10ʷ]. The same factor applies to
+          both branches of a gate. With all other factors fixed, a posterior share has the form
+          (ax+b)/(cx+d). Its derivative has constant sign or vanishes. Checking all 16 corners therefore
+          gives exact extrema over this box up to numerical error. The display samples 41 values of α. The
+          envelope is a sensitivity analysis.
+        </p>
+        <h3>Counterexample to automatic SIA dominance</h3>
+        <p>
+          In the Rare giant example the two models each have one base unit. The relative prior on the only
+          simulation-producing model is 10⁻³⁰ and it produces 10²⁰ units. Its weighted contribution is only
+          10⁻¹⁰, giving SIA roughly one chance in ten billion. Both prior mass and population matter.
+        </p>
+        <h3>Hypothetical evidence</h3>
+        <p>
+          Let background rate b, detection probability d, detectable fraction c and trials m be inputs. For
+          zero signals the B and L likelihoods are (1−b)ᵐ. For F the likelihood is c(1−d)ᵐ + (1−c)(1−b)ᵐ.
+          The any-signal likelihood uses each complementary probability. Choosing no observation sets all
+          likelihoods to one. The implementation is chosen once for the series. The likelihood shared by B
+          and L is a modelling assumption. Do not import a prior already conditioned on this same signal.
+        </p>
+        <p>
+          Equal likelihoods leave the posterior unchanged. Zero predictive mass raises an error. No
+          numerical likelihood is inferred from Beane et al. or any observations. Only the specified
+          subclass is being tested.
+        </p>
+        <p><a href="/#observers">Edit alternatives</a> · <a href="/#evidence">Edit likelihoods</a></p>
+      </section>
+      <section class="card read">
+        <h3>Expected information</h3>
+        <p>
+          Let p be the pre-observation probability of F. Let b and f denote the probabilities of one or more
+          signals given the other classes and given F, respectively. For binary entropy H in bits the
+          expected information about class is H((1−p)b + pf) − (1−p)H(b) − pH(f). The table varies the trial
+          count and records only a single bit of data per batch. It does not use the number of signals.
+          Repetition can therefore saturate the indicator.
+        </p>
+        <p>
+          <a
+            href="https://ocw.mit.edu/courses/6-441-information-theory-spring-2016/184197ca5d5418da2415d37e929860b9_MIT6_441S16_chapter_2.pdf"
+            >MIT 6.441 · Mutual information</a
+          >
+        </p>
+      </section>
+      <section id="tree" class="card read">
+        <h2>Finite random trees</h2>
+        <p>
+          The root certainly produces λ children. A simulated node has either zero or λ children
+          independently with probability 1−p or p, except at the depth cap where it stops. Counting the root
+          as generation 1, initialise the probability generating function for a leaf as z. Repeat P ←
+          z[(1−p)+pP^λ] exactly G−2 times. The distribution of the descendant count N is given by the
+          coefficients of P^λ.
+        </p>
+        <p>
+          Compare E[N/(1+N)] with E[N]/(1+E[N]). The first averages a share per tree. The second pools all
+          realities, each with unit weight. The concavity of n/(1+n) explains their ordering. The mean
+          agrees with the generation sum in Kipping’s Eq. 1. The polynomial analysis is an additional
+          experiment. The model has no branch with a childless root.
+        </p>
+        <p>
+          <a href="/#trees">Run the experiment</a> ·
+          <a href="/classic/#nested">Kipping with model averaging</a>
+        </p>
+      </section>
+      <section id="cascade" class="card read">
+        <h2>Recursive populations</h2>
+        <p>
+          Following Bibeau-Delisle and Brassard, let A be the fraction with advanced computation, D the
+          dedicated share, R the capacity per mind, E the efficiency and C the environment cost relative to
+          a mind. Inputs are log₁₀ except the depth I.
+        </p>
+        <p>
+          <code
+            >x = A D R<br />r = x E / (1 + C)<br />nᵢ / n₀ = rⁱ<br />f = (Σᵢ₌₁ᴵ rⁱ) / (1 + Σᵢ₌₁ᴵ rⁱ)</code
+          >
+        </p>
+        <p>
+          The baseline uses x/(1+x). The single-level fraction uses r/(1+r). For r &lt; 1 the infinite
+          series is finite and the limiting fraction is r. For r ≥ 1 the total diverges. The interface
+          reports only a finite-depth share in that regime. The paper’s conditional cost checks are C ≥ AR
+          and C ≥ ADR. They apply to different fidelity assumptions. A population ratio cannot by itself
+          specify the number of distinct universes.
+        </p>
+        <p><a href="/#cost">Explore recursion</a></p>
+      </section>
+      <section id="resources" class="card read">
+        <h2>Resource tests</h2>
+        <p>
+          Assume Q orthogonal transitions and e bit erasures per transition. For symmetric unbiased memory
+          erasure into a bath at T kelvin, the minimum heat budget is Qe kT ln 2 joules. For an isolated
+          system with mean energy U above its ground state over t seconds the Margolus–Levitin bound permits
+          at most 4Ut/h orthogonalizations under this work convention.
+        </p>
+        <p>
+          Use k = 1.380649 × 10⁻²³ J/K and h = 6.62607015 × 10⁻³⁴ J s. Margins are log₁₀ available minus
+          log₁₀ required. The two checks concern distinct budgets. They omit communication, memory capacity,
+          error correction, fidelity, overhead and engineering constraints. No generic energy cost is
+          assigned to a logical operation. Lloyd’s scale is illustrative. These are separate idealised
+          checks, not a model of a specific device.
+        </p>
+        <p><a href="/#physics">Change the hardware</a></p>
+      </section>
+      <section id="bell" class="card read">
+        <h2>Bell tests and model identifiability</h2>
+        <p>
+          <a href="/quantum/">Research Note 02</a> combines published parity counts from Delft and Munich
+          with a separate hypothetical comparison. Read the <a href="/bell.pdf">four-page note</a> for the
+          scoring masks, source locators and statistical assumptions.
+        </p>
+        <pre>
+{"model":"bell","input":{"run":"delft-1","ppm":0,"prior":0.5,
+"visibility":0.8,"simLocal":0,"baseLocal":0}}</pre
+        >
+        <p>
+          Run identifiers appear in the first column of the
+          <a href="/data/bell-runs-v1.csv">summary CSV</a>. The integer ppm spans 0 through 50000 and
+          denotes a conditional bias allowance in millionths. The reference field retains the fixed
+          comparison for the run. Tail uses the selected allowance. <code>crossingPpm</code> in the
+          reference gives the first whole ppm with an upper tail at least 0.05. For the second model use a
+          prior from 0.001 to 0.999, visibility from 0.72 to 1 and both mixture weights from 0 to 1. Sliders
+          take percentage steps. JSON uses fractions. The natural-log likelihoods are converted to base 10
+          for exported log ratios and odds.
+        </p>
+        <p>
+          Each hypothesis chooses L or Q once for the run. The local tail never enters the posterior. An
+          equal choice distribution gives a Bayes factor of one. The range varies the two weights freely at
+          fixed visibility and prior. The browser uses a URL fragment for sharing and the CLI for replay.
+        </p>
+      </section>
+      <section id="measure" class="card read">
+        <h2>Counting observers at infinity</h2>
+        <p>
+          <a href="/measure/">Compare windows</a> · <a href="/measure.pdf">Research note 04</a> ·
+          <a href="/data/measure-v1.csv">1,728 scenarios</a>
+        </p>
+        <p>
+          Send this input to <code>POST /api/research</code>. Both rules normalize the expected masses of
+          ordinary, simulated and fluctuation records. The triangle includes launch time plus age up to T.
+          The box allows each coordinate up to T independently.
+        </p>
+        <pre>
+{"model":"measure","input":{"growth":2,"logCopies":1,
+"delay":5,"logRate":-2,"decay":0.0001,"cutoff":128}}</pre
+        >
+        <p>
+          Choose a growth factor from 1 to 10, a decay probability from 0 to 1 and base-ten log yields from
+          −100 to 100. Null logRate disables fluctuations. Delay and cutoff are integers from zero to 2,048
+          and 4,096 respectively. All fields are required.
+        </p>
+        <p>
+          The curve retains both endpoints and the ticks immediately before and at the copy delay if
+          present. The limit is computed analytically. All shares are fractions. A null log means a zero
+          share, including a vanishing share in the limit. A null logRate50 means that any positive
+          fluctuation rate gives a limiting majority. Ties within 10⁻¹² in log mass are labelled separately.
+        </p>
+        <p>
+          The box exposes every cohort to the full age range. Such a sample includes some events after time
+          T. The choice of window affects the limiting distribution. Neither answer measures your personal
+          probability of living in a simulation.
+        </p>
+      </section>
+      <section id="limits" class="card read">
+        <h2>Computational limits</h2>
+        <p>
+          <a href="/limits/">Compare representations</a> · <a href="/limits.pdf">Research note 03</a> ·
+          <a href="/data/limits-v1.csv">567 scenarios</a>
+        </p>
+        <p>
+          Send this model to the same research API. Energy is defined by total mass. Only the active
+          fraction is used for the transition calculation. The host radius is in metres.
+        </p>
+        <pre>
+{"model":"limits","input":{"massKg":1,"radiusM":0.06203504908994,
+"activeFraction":0.01,"seconds":1,"temperatureK":300,"heatW":100,
+"qubits":100,"supportBits":30,"logLayers":6,"erasures":1,"rounds":1000}}</pre
+        >
+        <p>
+          Mass spans 10⁻¹⁵ to 10⁶⁰ kg, radius 10⁻¹² to 10³⁵ m, active fraction 10⁻³⁰ to 1, time 10⁻¹⁵ to
+          10³⁰ s, bath temperature 10⁻⁹ to 10¹² K and heat removal 10⁻²⁰ to 10⁶⁵ W. Set 1 to 1,000,000
+          qubits, an integer support exponent from 0 through the qubit count, log₁₀ layers from 0 to 200,
+          reset bits per update from 0 to 10⁹ and integer diameter crossings from 0 to 10¹⁵.
+        </p>
+        <p>
+          Margins are log₁₀ ratios. Null indicates zero demand or a suppressed result. The dense threshold
+          is conditional on the workload, even for a logical register or sparse representation of the same
+          target. Compactness above 10⁻⁴ suppresses verdicts. The photon benchmark uses different
+          assumptions from the editable host.
+        </p>
+      </section>
+      <section id="api" class="card read">
+        <h2>Replay an experiment</h2>
+        <p>
+          Use JSON to save assumptions and results. Send the model and input fields back to
+          <code>POST /api/research</code> with an application/json body. No research setup is persisted by
+          this handler. Example request for the tree model
+        </p>
+        <pre>{"model":"tree","input":{"lambda":2,"p":0.5,"G":3}}</pre>
+        <p>
+          Expected mean 4, with masses 0.25, 0.50 and 0.25 at 2, 4 and 6 descendants. JSON exports include
+          the version and numerical results. CSV is a convenient subset. Open JSON checks an exported result
+          against a fresh calculation before changing the view. The shared link encodes the selected
+          experiment’s parameters in a fragment. The observers and evidence tabs share one experiment.
+        </p>
+        <p>
+          Interactive calculations use IEEE 754 doubles. The fixed enclosures are calculated separately.
+          Extreme probabilities may round to endpoints. The observer JSON retains log₁₀ posterior masses in
+          base, full, local and any order. Null in a log field denotes exact zero mass. Tree coefficients
+          can underflow for extreme inputs. These limits apply to inference from printed precision.
+        </p>
+        <h3>Research companion</h3>
+        <p>
+          Open <a href="/research/">Research Note 01</a>. The two additional models support the same POST
+          endpoint and command-line replay. Companion settings use a URL query string. Its JSON downloads
+          are for the replay tool. The main lab's JSON loader handles the main lab experiments.
+        </p>
+        <pre>
+{"model":"ordering","input":{"mode":"peak","logB":-2,"logC":-4,"rarity":-6}}
+{"model":"cycles","input":{"cycles":12,"red":3,"p":0.4}}</pre
+        >
+        <p>
+          Ordering accepts peak, pair or ordered. Relative log₁₀ priors for B and C span [−6, 0] and [−9,
+          0], respectively. The log₁₀ match rate spans [−16, 0]. The slope is with respect to the natural
+          logarithm of the rate. The C prior is ignored in pair mode. Cycles accepts integer counts 2 ≤ N ≤
+          1000 and 1 ≤ red &lt; N with occupancy 10⁻¹² ≤ p ≤ 1. The sliders use a narrower range. Compare
+          the all-red theory against the mixed theory under equal odds.
+        </p>
+
+        <h3>Public position records</h3>
+        <p>
+          Only the separate ancestor page can submit positions. The optional record exposes the three
+          rounded logs, stance, timestamp and display label by link. It stores nothing about the person or
+          their connection; a shared limit of 20 submissions per minute guards it. Records can be deleted on
+          request (<a href="/privacy.html">privacy</a>). The local in-memory store resets on restart. Registry statistics describe voluntary submissions and never enter model
+          priors.
+        </p>
+        <p><a href="/lab/#library">Read the source guide</a></p>
+      </section>
+    </main>
+    <footer class="wrap kd-foot"><span class="kd-by">Built by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></span><span>Trilemma 0.9.1-rc.2 · MIT · code</span><a href="/methods.html">Methods &amp; API</a><a href="/privacy.html">Privacy</a><a href="/studies/">All studies</a><a href="https://github.com/onerkoray">GitHub profile</a><a class="push" href="https://oss.korayoner.dev/">More projects</a></footer>
+  </body>
+</html>

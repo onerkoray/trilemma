@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Koray Öner" />
+    <title>Computational limits · Trilemma</title>
+    <meta
+      name="description"
+      content="Investigate physical limits, quantum experiments and observer selection. Explore reproducible models and audit the sources behind them."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="limits.css" />
+  </head>
+  <body>
+    <a class="skip" href="#settings">Skip to settings</a>
+    <header>
+      <a class="brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="" />Trilemma</a
+      ><span class="author">simulation studies</span>
+      <nav class="pages" aria-label="Trilemma"><a href="/">Overview</a><a href="/studies/">All studies</a><a href="/lab/">Lab</a><a href="/report.pdf">Report</a></nav>
+      <button id="theme" aria-label="Switch theme"><span></span></button
+      ><a href="https://github.com/onerkoray" title="GitHub profile" aria-label="GitHub profile"
+        ><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+          <path
+            d="M12 .9a11.3 11.3 0 0 0-3.6 22c.57.1.78-.25.78-.55v-2.1c-3.15.68-3.82-1.34-3.82-1.34-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.64 1.22 3.29.93.1-.73.4-1.22.71-1.5-2.51-.28-5.15-1.25-5.15-5.59 0-1.24.44-2.25 1.16-3.04-.11-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.67 0c2.16-1.46 3.11-1.16 3.11-1.16.61 1.56.22 2.71.11 3 .73.79 1.16 1.8 1.16 3.04 0 4.35-2.65 5.3-5.17 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.21.65.78.55A11.3 11.3 0 0 0 12 .9Z"
+          /></svg
+      ></a>
+    </header>
+    <main>
+      <div class="meta"><a href="/studies/">← All studies</a><span>Research note 03 · Working paper</span></div>
+      <div class="heading">
+        <h1>Computational limits of reality</h1>
+        <a class="btn" href="/limits.pdf">Paper · PDF</a>
+      </div>
+      <p class="intro">
+        Would a proposed host have enough time, heat dissipation capacity and memory to represent a quantum
+        system? Compare three explicit workloads under the same physical assumptions.
+      </p>
+      <div class="actions">
+        <label
+          >Scenario
+          <select id="preset">
+            <option value="desktop">One litre</option>
+            <option value="reversible">No erasures</option>
+            <option value="large">Large host</option>
+            <option value="horizon">Compact object</option>
+            <option value="custom" disabled>Custom</option>
+          </select></label
+        ><button class="btn" id="reset">Reset</button><button id="copy" class="btn">Share setup</button
+        ><button id="import" class="btn">Open JSON</button
+        ><input hidden type="file" accept="application/json,.json" id="file" /><button
+          id="json"
+          class="btn primary"
+        >
+          Export JSON ↓</button
+        ><button id="csv" class="btn">CSV ↓</button>
+      </div>
+      <div id="status" role="alert"></div>
+      <div class="work">
+        <article id="settings">
+          <h2>Host assumptions</h2>
+          <div id="host"></div>
+          <h2>Workload</h2>
+          <div id="job"></div>
+          <p class="note">
+            Type values in SI units. Scientific notation is accepted. Use the same number of layers for all
+            three representations.
+          </p>
+        </article>
+        <div id="output" aria-live="polite">
+          <article>
+            <div class="meta"><span>Capacity ÷ demand</span><span id="regime"></span></div>
+            <h3>Where is the constraint?</h3>
+            <p id="description"></p>
+            <div id="bars"></div>
+            <p id="frontier" class="note"></p>
+            <p class="note">
+              Each margin is log₁₀(capacity / demand). A margin of −2 means demand exceeds the bound by
+              100×. Bars stop at ±20 orders of magnitude. A dash indicates zero demand.
+            </p>
+          </article>
+          <section class="sample">
+            <b>Host scales <small>SI · log₁₀</small></b>
+            <table>
+              <thead>
+                <tr>
+                  <th>Quantity</th>
+                  <th>Log₁₀ value</th>
+                </tr>
+              </thead>
+              <tbody id="scales"></tbody>
+            </table>
+            <p id="density"></p>
+          </section>
+        </div>
+      </div>
+      <section class="read">
+        <h2>How to interpret the comparison</h2>
+        <p>
+          Each layer changes every stored record once, with independent changes allowed in parallel. Logical
+          storage counts one binary degree of freedom per qubit. A dense state vector stores 128 bits for
+          each of 2ⁿ amplitudes. Indexed storage keeps 2ᵇ nonzero amplitudes with n-bit indices. It requires
+          the state to remain sparse.
+        </p>
+        <p>
+          Each changed record is charged one distinguishable transition and the specified number of erased
+          bits. Each communication round crosses the host diameter. The model omits control, cooling,
+          precision loss and error correction overheads. An open result establishes no guarantee that a
+          device could be built. Neither a local host failure nor a successful calculation determines the
+          probability of simulation.
+        </p>
+        <details>
+          <summary>Energy, entropy and gravity</summary>
+          <p>
+            We use the Margolus–Levitin time for orthogonalisation, the Landauer cost of resetting an
+            unbiased bit and a weak-gravity Bekenstein entropy bound. The spherical area scale is a separate
+            comparison. We suppress the verdict above a conservative compactness cutoff. The model does not
+            apply these expressions to an expanding cosmology.
+          </p>
+        </details>
+        <h2>Replication · Lloyd’s ultimate laptop</h2>
+        <p>
+          The one-kilogram, one-litre benchmark gives all rest energy to the ideal calculation. The photon
+          gas estimate is a separate thermal example. Neither value tracks the sliders or the selected
+          fraction of active energy above.
+        </p>
+        <div class="sample scroll" tabindex="0" role="region" aria-label="Lloyd comparison">
+          <table>
+            <thead>
+              <tr>
+                <th>Quantity</th>
+                <th>Printed</th>
+                <th>SI calculation</th>
+              </tr>
+            </thead>
+            <tbody id="lloyd"></tbody>
+          </table>
+        </div>
+          <p>Using Lloyd’s printed energy and reduced Planck constant gives <strong id="printed-rate"></strong> transitions per second. Rounding to five significant digits recovers the published rate. The table retains current SI inputs.</p>
+        <div class="actions">
+          <a class="btn" href="https://arxiv.org/pdf/quant-ph/9908043">Lloyd · source</a
+          ><a class="btn" href="/data/limits-v1.csv" download>Benchmark grid ↓</a
+          ><a class="btn" href="/methods.html#limits">Methods and API</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Built by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></span
+      ><span>MIT · code</span><a href="/methods.html">Methods &amp; API</a
+      ><a href="/privacy.html">Privacy</a><a href="/lab/#library">Reading room</a>
+      <a class="push" href="https://oss.korayoner.dev/">More projects</a>
+    </footer>
+    <script type="module" src="limits.js"></script>
+  </body>
+</html>

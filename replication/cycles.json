@@ -1,0 +1,23 @@
+{
+  "version": "0.4.0",
+  "model": "cycles",
+  "input": {
+    "cycles": 12,
+    "red": 3,
+    "p": 0.4
+  },
+  "result": {
+    "matching": {
+      "all": 0.997823217664,
+      "some": 0.784,
+      "bayesFactor": 1.272733696,
+      "posterior": 0.5600012435420855
+    },
+    "observers": {
+      "all": 0.997823217664,
+      "some": 0.249455804416,
+      "bayesFactor": 4,
+      "posterior": 0.8
+    }
+  }
+}

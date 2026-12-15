@@ -1,0 +1,89 @@
+{
+  "version": "0.6.0",
+  "model": "limits",
+  "input": {
+    "massKg": 1,
+    "radiusM": 0.06203504908994,
+    "activeFraction": 0.01,
+    "seconds": 1,
+    "temperatureK": 300,
+    "heatW": 100,
+    "qubits": 100,
+    "supportBits": 30,
+    "logLayers": 6,
+    "erasures": 1,
+    "rounds": 1000
+  },
+  "result": {
+    "regime": "weak",
+    "compactness": 2.394182120611214e-26,
+    "schwarzschildM": 1.4852320538237331e-27,
+    "capacity": {
+      "bekenstein": 42.20373607939899,
+      "area": 67.82457889616563,
+      "transitions": 48.73444536775127,
+      "erased": 22.541970001556965,
+      "traversals": 9.383153577031424
+    },
+    "denseFrontier": {
+      "memory": 133,
+      "speed": 141,
+      "heat": 54,
+      "blocked": false,
+      "maxQubits": 54
+    },
+    "rows": [
+      {
+        "id": "logical",
+        "demand": {
+          "bits": 2,
+          "transitions": 8,
+          "erased": 8,
+          "traversals": 3
+        },
+        "margins": {
+          "memory": 40.20373607939899,
+          "speed": 40.73444536775127,
+          "heat": 14.541970001556965,
+          "signal": 6.383153577031424
+        },
+        "status": "open",
+        "limiting": "signal"
+      },
+      {
+        "id": "dense",
+        "demand": {
+          "bits": 32.21020953604599,
+          "transitions": 36.10299956639812,
+          "erased": 36.10299956639812,
+          "traversals": 3
+        },
+        "margins": {
+          "memory": 9.993526543353006,
+          "speed": 12.631445801353152,
+          "heat": -13.561029564841153,
+          "signal": 6.383153577031424
+        },
+        "status": "excluded",
+        "limiting": "heat"
+      },
+      {
+        "id": "indexed",
+        "demand": {
+          "bits": 11.38883471691989,
+          "transitions": 15.030899869919436,
+          "erased": 15.030899869919436,
+          "traversals": 3
+        },
+        "margins": {
+          "memory": 30.814901362479105,
+          "speed": 33.70354549783183,
+          "heat": 7.5110701316375295,
+          "signal": 6.383153577031424
+        },
+        "status": "open",
+        "limiting": "signal"
+      }
+    ]
+  }
+}

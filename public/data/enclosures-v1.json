@@ -1,0 +1,88 @@
+{
+  "precisionBits": 160,
+  "peak": {
+    "rate": [
+      "0.0000046602294065688",
+      "0.0000046602294065691"
+    ],
+    "full": [
+      "0.989543462706",
+      "0.989543462708"
+    ],
+    "atMinusSix": [
+      "0.984272340480",
+      "0.984272340482"
+    ]
+  },
+  "neal": {
+    "panels": 32768,
+    "cutoff": 10,
+    "maxIntegralError": "1.55e-10",
+    "rows": [
+      {
+        "volume": "0",
+        "component": "p1",
+        "printed": "0.137",
+        "lower": "0.1374532792",
+        "upper": "0.1374532794",
+        "status": "inside"
+      },
+      {
+        "volume": "0",
+        "component": "f1",
+        "printed": "0.111",
+        "lower": "0.1111864083",
+        "upper": "0.1111864085",
+        "status": "inside"
+      },
+      {
+        "volume": "0.1",
+        "component": "p1",
+        "printed": "0.120",
+        "lower": "0.1198946756",
+        "upper": "0.1198946772",
+        "status": "inside"
+      },
+      {
+        "volume": "0.1",
+        "component": "f1",
+        "printed": "0.097",
+        "lower": "0.0969831961",
+        "upper": "0.0969831977",
+        "status": "inside"
+      },
+      {
+        "volume": "1",
+        "component": "p1",
+        "printed": "0.116",
+        "lower": "0.1156151890",
+        "upper": "0.1156151954",
+        "status": "inside"
+      },
+      {
+        "volume": "1",
+        "component": "f1",
+        "printed": "0.093",
+        "lower": "0.0935215050",
+        "upper": "0.0935215114",
+        "status": "outside"
+      },
+      {
+        "volume": "10",
+        "component": "p1",
+        "printed": "0.111",
+        "lower": "0.1113292692",
+        "upper": "0.1113293204",
+        "status": "inside"
+      },
+      {
+        "volume": "10",
+        "component": "f1",
+        "printed": "0.089",
+        "lower": "0.0900546061",
+        "upper": "0.0900546573",
+        "status": "outside"
+      }
+    ]
+  }
+}

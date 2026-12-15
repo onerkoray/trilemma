@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Koray Öner" />
+    <title>Counting observers · Trilemma</title>
+    <meta
+      name="description"
+      content="Investigate physical limits, quantum experiments and observer selection. Explore reproducible models and audit the sources behind them."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/theme.js"></script>
+    <link rel="stylesheet" href="/limits/limits.css" />
+    <link rel="stylesheet" href="measure.css" />
+  </head>
+  <body>
+    <a class="skip" href="#settings">Skip to settings</a>
+    <header>
+      <a class="brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="" />Trilemma</a
+      ><span class="author">simulation studies</span>
+      <nav class="pages" aria-label="Trilemma"><a href="/">Overview</a><a href="/studies/">All studies</a><a href="/lab/">Lab</a><a href="/report.pdf">Report</a></nav>
+      <button id="theme" aria-label="Switch theme"><span></span></button
+      ><a href="https://github.com/onerkoray" title="GitHub profile" aria-label="GitHub profile"
+        ><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+          <path
+            d="M12 .9a11.3 11.3 0 0 0-3.6 22c.57.1.78-.25.78-.55v-2.1c-3.15.68-3.82-1.34-3.82-1.34-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.64 1.22 3.29.93.1-.73.4-1.22.71-1.5-2.51-.28-5.15-1.25-5.15-5.59 0-1.24.44-2.25 1.16-3.04-.11-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.67 0c2.16-1.46 3.11-1.16 3.11-1.16.61 1.56.22 2.71.11 3 .73.79 1.16 1.8 1.16 3.04 0 4.35-2.65 5.3-5.17 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.21.65.78.55A11.3 11.3 0 0 0 12 .9Z"
+          /></svg
+      ></a>
+    </header>
+    <main>
+      <div class="meta"><a href="/studies/">← All studies</a><span>Research note 04 · Working paper</span></div>
+      <div class="heading">
+        <h1>Counting observers at infinity</h1>
+        <a class="btn" href="/measure.pdf">Paper · PDF</a>
+      </div>
+      <p class="intro">
+        Which kind of record is most common? Both counting rules eventually include every event. Their
+        answers can still disagree, even at infinity.
+      </p>
+      <div class="actions">
+        <label
+          >Scenario
+          <select id="preset">
+            <option value="baseline">Three different leaders</option>
+            <option value="reverse">Delayed copies</option>
+            <option value="delayOnly">Equal reports</option>
+            <option value="immortal">No decay</option>
+            <option value="steady">No growth</option>
+            <option value="custom" disabled>Custom</option>
+          </select></label
+        >
+        <button class="btn" id="reset">Reset</button><button class="btn" id="copy">Share setup</button>
+        <button class="btn" id="import">Open JSON</button
+        ><input hidden type="file" accept="application/json,.json" id="file" />
+        <button class="btn primary" id="json">Export JSON ↓</button
+        ><button class="btn" id="csv">CSV ↓</button>
+      </div>
+      <div id="status" role="alert"></div>
+      <div class="work">
+        <article id="settings" tabindex="-1">
+          <h2>Launch cohorts</h2>
+          <div>
+            <label
+              >Growth per tick · g<input type="number" min="1" max="10" step="any" id="growth"
+            /></label>
+            <label>Cutoff tick · T<input type="number" min="0" max="4096" id="cutoff" /></label>
+          </div>
+          <p class="note">
+            Each cohort starts with gᵗ ordinary records at launch time t. A tick is an arbitrary unit of
+            time.
+          </p>
+          <h2>Simulated records</h2>
+          <div>
+            <label
+              >Copies · log₁₀ m<input id="logCopies" type="number" min="-100" max="100" step="any"
+            /></label>
+            <label>Delay · d ticks<input id="delay" type="number" min="0" max="2048" /></label>
+          </div>
+          <p class="note">
+            A setting of 1 produces ten simulated records per ordinary record, all at age d.
+          </p>
+          <h2>Fluctuation records</h2>
+          <div>
+            <label
+              >Rate · log₁₀ λ<input
+                type="number"
+                id="logRate"
+                step="any"
+                min="-100"
+                max="100"
+                placeholder="Off"
+            /></label>
+            <label>Decay per tick · p<input type="number" id="decay" min="0" max="1" step="any" /></label>
+          </div>
+          <p class="note">
+            Leave the rate blank to disable this channel. Decay applies only to the background process. It
+            never cancels a scheduled copy.
+          </p>
+        </article>
+        <article id="results">
+          <div class="heading">
+            <h2>Share of expected records</h2>
+            <select aria-label="Plotted record type" id="target">
+              <option value="simulation">Simulated</option>
+              <option value="fluctuation">Fluctuation</option>
+              <option value="ordinary">Ordinary</option>
+            </select>
+          </div>
+          <div class="legend"><span>Triangle</span><span>Box</span></div>
+          <div id="chart"></div>
+          <div class="scroll">
+            <table aria-label="Finite and limiting shares">
+              <thead>
+                <tr>
+                  <th>Window</th>
+                  <th>Ordinary</th>
+                  <th>Simulated</th>
+                  <th>Fluctuation</th>
+                </tr>
+              </thead>
+              <tbody id="values"></tbody>
+            </table>
+          </div>
+          <p id="summary" aria-live="polite"></p>
+          <details>
+            <summary>When do fluctuations exceed half?</summary>
+            <p id="threshold"></p>
+          </details>
+        </article>
+      </div>
+      <section class="read">
+        <h2>Two windows on the same records</h2>
+        <p>
+          The <b>triangle</b> counts records by their event time, t + age ≤ T. The <b>box</b> allows both t
+          and age to reach T independently. It follows even the newest cohort for T ticks, so some included
+          events occur as late as 2T. The box cannot describe a census taken today.
+        </p>
+        <p id="guide"></p>
+        <h2>What a record means</h2>
+        <p>
+          These are ratios of expected event counts. No assumption about consciousness, typicality or the
+          fraction of real observers like you follows from them. Fluctuation records are a mathematical
+          analogue of Boltzmann brains. The model does not estimate their physical production rate.
+        </p>
+        <p>
+          For a cohort of unit weight, the background contributes λ(1 − p)ᵃ at age a, starting with λ at age
+          zero. The two limiting fluctuation weights per ordinary record are λg/(g − 1 + p) and λ/p. With a
+          positive rate and a zero denominator, the fluctuation share tends to one.
+        </p>
+        <div class="actions">
+          <a href="/methods.html#measure" class="btn">Methods &amp; API</a
+          ><a class="btn" href="/data/measure-v1.csv" download>1,728 scenarios ↓</a
+          ><a class="btn" href="/lab/#library">Annotated sources</a
+          ><a class="btn" href="/lab/#selection">Observer selection →</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>Built by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></span
+      ><span>MIT · code</span><a href="/methods.html">Methods &amp; API</a
+      ><a href="/privacy.html">Privacy</a><a href="/lab/#library">Reading room</a>
+      <a class="push" href="https://oss.korayoner.dev/">More projects</a>
+    </footer>
+    <script type="module" src="measure.js"></script>
+  </body>
+</html>

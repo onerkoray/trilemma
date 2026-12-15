@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Koray Öner" />
+    <title>What a Bell test can tell us · Trilemma</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/lab.css" />
+    <link rel="stylesheet" href="/research/note.css" />
+    <link rel="stylesheet" href="bell.css" />
+      <link rel="stylesheet" href="/family.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <a href="#work" class="skip">Skip to the data</a>
+    <header class="kd"><a class="kd-brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="" />Trilemma</a><span class="kd-by">simulation studies</span><nav class="kd-nav" aria-label="Trilemma"><a href="/">Overview</a><a href="/studies/">All studies</a><a href="/lab/">Lab</a><a href="/report.pdf">Report</a></nav><button id="theme" aria-label="Switch theme"><span></span></button><button id="copy">Share setup</button></header>
+    <div class="sky">
+      <div class="wrap top">
+        <div class="lead">
+          <div class="eyebrow">Research note 02 &nbsp; · &nbsp; Quantum information</div>
+          <h1>What a Bell test can tell us</h1>
+          <p>
+            Six experimental runs put local predictions to the test. Can those same results distinguish a
+            simulated world from a physical one?
+          </p>
+        </div>
+        <div class="files">
+          <a href="/bell.pdf">Read the paper · PDF</a
+          ><a href="/data/bell-cells-v1.csv" download>44 setting cells · CSV ↓</a
+          ><a href="/data/bell-runs-v1.csv" download>6 run summaries · CSV ↓</a>
+        </div>
+      </div>
+    </div>
+    <main id="work" class="wrap">
+      <noscript
+        >Enable JavaScript to recalculate the examples, or read the paper and download the CSV files
+        above.</noscript
+      >
+      <div id="status" role="status" class="notice"></div>
+      <section>
+        <div class="eyebrow">01 &nbsp; / &nbsp; Experimental counts</div>
+        <h2>How surprising are the wins?</h2>
+        <p>
+          Two separated devices each receive one of two questions and return one bit. A setting pair
+          determines whether the bits should match. With independent, fair settings, even the best local
+          strategy wins at most three games in four on average.
+        </p>
+        <div class="bench">
+          <div class="panel">
+            <label>Experimental run<select id="run"></select></label>
+            <div id="equipment"></div>
+            <label
+              >Bias bound <output id="bias"></output
+              ><input id="ppm" type="range" min="0" max="50000" step="1" value="0"
+            /></label>
+            <div class="actions">
+              <button id="ref">Reference</button><button id="fair">Fair settings</button>
+            </div>
+            <p class="fine">
+              The bound limits how far either setting probability can depart from ½, in parts per million.
+              Use the arrow keys for single steps.
+            </p>
+          </div>
+          <div class="viz">
+            <div class="stats" aria-live="polite">
+              <div>Wins / trials<strong id="wins"></strong></div>
+              <div>Local cap<strong id="cap"></strong></div>
+              <div>Upper tail<strong id="pvalue"></strong></div>
+            </div>
+            <svg
+              id="chart"
+              viewBox="0 0 660 220"
+              role="img"
+              aria-label="Probability mass for the number of wins at the local bound"
+            ></svg>
+            <p id="tailtext"></p>
+            <p id="reftext"></p>
+            <p id="stress"></p>
+            <a id="source">Source</a>
+          </div>
+        </div>
+        <details>
+          <summary>Inspect the setting counts and scoring rules</summary>
+          <p id="blocks"></p>
+          <div
+            class="scroll"
+            tabindex="0"
+            role="region"
+            aria-label="Aggregated counts by heralded state and setting"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th>State</th>
+                  <th>Input</th>
+                  <th>Trials</th>
+                  <th>Same bits</th>
+                  <th>Win if</th>
+                  <th>Wins</th>
+                </tr>
+              </thead>
+              <tbody id="counts"></tbody>
+            </table>
+          </div>
+          <p>
+            Each CHSH score S is the sum of four signed correlations, with equal weight per setting. The win
+            fraction weights settings by their actual trial counts. Even within one state the two summaries
+            can differ. The paper specifies the mapping for each laboratory.
+          </p>
+        </details>
+        <details>
+          <summary>Why use a binomial tail when the devices might remember previous trials?</summary>
+          <p>
+            Assume fixed trial count, valid heralding and conditionally independent setting choices with
+            bounded bias even given the relevant history and hidden state. Any local response must fail at
+            least one of the four possible setting pairs. If the bias bound is τ, that pair has probability
+            at least (½ − τ)². The local win probability is therefore bounded by 1 − (½ − τ)² on every
+            trial. A binomial at this cap bounds the upper tail even with memory under these assumptions.
+          </p>
+          <p>
+            The quantum maximum for the fair CHSH game is (2 + √2)/4 ≈ 85.36%. An observed frequency is a
+            finite sample. Neither theoretical cap is a deterministic limit on the frequency of a single
+            sample.
+          </p>
+        </details>
+      </section>
+      <section id="models">
+        <div class="eyebrow">02 &nbsp; / &nbsp; Hypothetical predictors</div>
+        <h2>What would change the odds?</h2>
+        <p>
+          Now add a separate assumption. Each world chooses one predictor for the entire run. Predictor L
+          wins independently with probability 75%. Predictor Q follows a noisy quantum strategy. You decide
+          how often each world chooses L. The tail probability above never enters this calculation.
+        </p>
+        <div class="bench">
+          <div class="panel">
+            <label
+              >Prior for simulation <output id="priorOut"></output
+              ><input id="prior" type="range" min="1" max="99" value="50"
+            /></label>
+            <label
+              >Q visibility <output id="visibilityOut"></output
+              ><input id="visibility" type="range" min="72" max="100" value="80"
+            /></label>
+            <label
+              >L in simulated worlds <output id="simLocalOut"></output
+              ><input id="simLocal" type="range" min="0" max="100" value="0"
+            /></label>
+            <label
+              >L in base worlds <output id="baseLocalOut"></output
+              ><input id="baseLocal" type="range" min="0" max="100" value="0"
+            /></label>
+            <div class="actions">
+              <button id="same">Same laws</button><button id="different">L versus Q</button
+              ><button id="swap">Swap</button>
+            </div>
+          </div>
+          <div class="viz">
+            <div class="stats" aria-live="polite">
+              <div>Q win rate<strong id="q"></strong></div>
+              <div>Log₁₀ BF<strong id="bf"></strong></div>
+              <div>Posterior<strong id="post"></strong></div>
+            </div>
+            <svg
+              id="sweep"
+              viewBox="0 0 660 212"
+              role="img"
+              aria-label="Conditional posterior as the share of simulated worlds using predictor L varies"
+            ></svg>
+            <p id="result"></p>
+            <p id="interval"></p>
+            <div class="actions">
+              <button id="save" class="primary">Export both calculations ↓</button
+              ><button id="reset">Reset all</button>
+            </div>
+          </div>
+        </div>
+        <p class="fine">
+          BF compares simulation with base reality. If the predictors have the same mixture in both worlds,
+          BF is exactly one. The observed data then leave the prior unchanged. A simulator could implement
+          quantum correlations. Assigning it a local strategy is an extra assumption.
+        </p>
+      </section>
+      <section>
+        <div class="eyebrow">03 &nbsp; / &nbsp; Replication record</div>
+        <h2>Two laboratories, six runs</h2>
+        <p>
+          These summaries cover 24,556 trials in 11 state groups. Select any row to load its reference
+          settings. The two Delft calculations use ideal settings. The Munich calculations use the published
+          630 ppm allowance. No results have been pooled.
+        </p>
+        <div class="scroll" tabindex="0" role="region" aria-label="Experimental run comparison">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th>Trials</th>
+                <th>Wins</th>
+                <th>Fair tail</th>
+                <th>Reference tail</th>
+                <th>Reported</th>
+                <th>5% crossing · ppm</th>
+              </tr>
+            </thead>
+            <tbody id="catalog"></tbody>
+          </table>
+        </div>
+        <p class="fine">
+          Derived from published aggregate counts. The interface cannot reconstruct the sequence of events,
+          retest the detectors or audit the original random number generators. These studies do not supply a
+          measured probability of simulation.
+        </p>
+        <div class="actions">
+          <a href="/methods.html#bell">Methods and API</a><a href="/research/">Observer selection</a
+          ><a href="/#evidence">Evidence lab</a>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap kd-foot"><span class="kd-by">Built by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></span><span>Trilemma 0.9.1-rc.2 · MIT · code</span><a href="/methods.html">Methods &amp; API</a><a href="/privacy.html">Privacy</a><a href="/studies/">All studies</a><a href="https://github.com/onerkoray">GitHub profile</a><a class="push" href="https://oss.korayoner.dev/">More projects</a></footer>
+    <script type="module" src="bell.js"></script>
+  </body>
+</html>

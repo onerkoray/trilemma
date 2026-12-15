@@ -1,0 +1,73 @@
+#results .heading {
+  margin: 0 0 12px;
+  gap: 10px;
+}
+#results select {
+  margin: 0;
+}
+.work article {
+  min-width: 0;
+}
+.legend {
+  display: flex;
+  gap: 22px;
+  font-size: 13px;
+}
+.legend span:before {
+  content: "";
+  display: inline-block;
+  vertical-align: middle;
+  width: 25px;
+  margin-right: 7px;
+  border-top: 3px solid var(--accent);
+}
+.legend span + span:before {
+  border-top: 3px dashed var(--warn);
+}
+#chart svg {
+  display: block;
+  width: 100%;
+  margin: 15px auto;
+}
+#chart text {
+  fill: var(--muted);
+  font-family: var(--mono);
+}
+#results td,
+#results th {
+  white-space: nowrap;
+  text-align: right;
+  padding: 10px 6px;
+}
+#results tr > :first-child {
+  text-align: left;
+}
+#values .lead {
+  color: var(--accent);
+  background: var(--active);
+  font-weight: 650;
+}
+#summary {
+  margin: 18px 0 10px;
+  font-size: 14px;
+}
+details summary {
+  color: var(--accent);
+  cursor: pointer;
+}
+#threshold {
+  font: 13px/1.6 var(--mono);
+  margin-top: 10px;
+}
+#settings .note {
+  margin-top: 7px;
+}
+@media (max-width: 600px) {
+  #results table {
+    font-size: 10px;
+  }
+  #results td,
+  #results th {
+    padding: 8px 4px;
+  }
+}

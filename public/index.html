@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="author" content="Koray Öner" />
+    <title>Trilemma · What decides a simulated fraction?</title>
+    <meta
+      name="description"
+      content="How much of a simulation estimate comes from the counting rule? Three reproducible studies by Koray Öner: counting windows, observer selection and Bell-test evidence."
+    />
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/site.css" />
+    <script src="/theme.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#overview">Skip to content</a>
+    <header>
+      <a class="brand" href="/"><img src="/favicon.svg" width="24" height="24" alt="" />Trilemma</a
+      ><span class="author">simulation studies</span>
+      <nav class="pages" aria-label="Trilemma"><a href="/" aria-current="page">Overview</a><a href="/studies/">All studies</a><a href="/lab/">Lab</a><a href="/report.pdf">Report</a></nav>
+      <button id="theme" aria-label="Switch theme"><span></span></button
+      ><a href="https://github.com/onerkoray" title="GitHub profile" aria-label="GitHub profile"
+        ><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor">
+          <path
+            d="M12 .9a11.3 11.3 0 0 0-3.6 22c.57.1.78-.25.78-.55v-2.1c-3.15.68-3.82-1.34-3.82-1.34-.51-1.31-1.25-1.66-1.25-1.66-1.02-.7.08-.69.08-.69 1.13.08 1.72 1.16 1.72 1.16 1 1.72 2.64 1.22 3.29.93.1-.73.4-1.22.71-1.5-2.51-.28-5.15-1.25-5.15-5.59 0-1.24.44-2.25 1.16-3.04-.11-.29-.5-1.44.11-3 0 0 .95-.3 3.11 1.16a10.8 10.8 0 0 1 5.67 0c2.16-1.46 3.11-1.16 3.11-1.16.61 1.56.22 2.71.11 3 .73.79 1.16 1.8 1.16 3.04 0 4.35-2.65 5.3-5.17 5.59.41.35.77 1.04.77 2.1v3.1c0 .3.21.65.78.55A11.3 11.3 0 0 0 12 .9Z"
+          /></svg
+      ></a>
+    </header>
+    <main id="overview" class="home">
+      <div class="question">
+        <h1>How much of a simulation estimate comes from the counting rule?</h1>
+        <p class="lede">
+          Arguments that we probably live in a simulation count observers. In the models here,
+          <strong>changing only the rule can reverse the result.</strong> Two windows on the same records name
+          different majorities. A selection rule can favour a world that both standard rules call
+          unlikely. Experimental counts move the odds only where the worlds predict different counts.
+        </p>
+      </div>
+      <div class="trio">
+        <article class="study" id="window">
+          <span class="part">Part I · note 04</span>
+          <h2>The counting window</h2>
+          <p>Count records in an expanding population. Both windows eventually include every record.</p>
+          <div class="legend" aria-hidden="true">
+            <span class="s-ord">Ordinary</span><span class="s-sim">Simulated</span
+            ><span class="s-fl">Fluctuation</span>
+          </div>
+          <div class="bars" data-figure="window"></div>
+          <p class="note">Limiting shares at the default rates. The rates are stipulated.</p>
+          <p class="verdict"><b>Model result.</b> Cutoff dependence is known in cosmology. The reversal condition for these record classes is derived here.</p>
+          <div class="go"><a href="/measure/">Open the study</a><a href="/measure.pdf">Read note 04 (PDF)</a></div>
+        </article>
+        <article class="study" id="selection">
+          <span class="part">Part II · note 01</span>
+          <h2>The selection rule</h2>
+          <p>Three possible worlds. Only one hosts full simulations. What weight does it get?</p>
+          <div class="bars" data-figure="selection"></div>
+          <p class="note">Probability of a full simulation. Match rate of one in a million.</p>
+          <p class="verdict"><b>Model result.</b> The estimator is known. The example shows when it leaves the SSA–SIA interval.</p>
+          <div class="go"><a href="/research/">Open the study</a><a href="/paper.pdf">Read note 01 (PDF)</a></div>
+        </article>
+        <article class="study" id="evidence">
+          <span class="part">Part III · note 02</span>
+          <h2>The evidence</h2>
+          <p>Use published Bell-test counts to compare a simulated world with a base world.</p>
+          <div class="bars" data-figure="evidence"></div>
+          <p class="note" data-figure="evidence-note"></p>
+          <p class="verdict"><b>Known.</b> A replication of published data. Kept as the empirical check.</p>
+          <div class="go"><a href="/quantum/">Open the study</a><a href="/bell.pdf">Read note 02 (PDF)</a></div>
+        </article>
+      </div>
+      <section class="after" aria-labelledby="new">
+        <h2 id="new">Results and prior work</h2>
+        <p>
+          Each main claim was checked against arXiv, PhilSci-Archive and the cited reviews on
+          15 December 2026. Finding no earlier statement is not proof that none exists.
+        </p>
+        <table class="position">
+          <thead><tr><th>Part</th><th>Claim</th><th>Closest prior work</th><th>Verdict</th></tr></thead>
+          <tbody>
+            <tr><td>I</td><td>Two exhaustive windows can name different majorities.</td><td>Guth &amp; Vanchurin 2011; De Simone et al. 2010</td><td>Model result</td></tr>
+            <tr><td>II</td><td>Existence and selection can leave the SSA–SIA interval.</td><td>Neal 2006; Brewer, Lewis &amp; Goodman 2026</td><td>Model result</td></tr>
+            <tr><td>III</td><td>Identical predictions leave the odds unchanged.</td><td>Hall 2010; Pütz et al. 2014</td><td>Known</td></tr>
+            <tr><td>IV</td><td>A dense quantum state exceeds a one-litre host.</td><td>Lloyd 2000; Vazza 2025</td><td>Known</td></tr>
+          </tbody>
+        </table>
+        <p>
+          The four notes are bound in one <a href="/report.pdf">technical report</a>, led by the two
+          model results. Page iii examines <a href="/data/followup-v1.csv">432 follow-up paths</a>. Part IV is the <a href="/limits/">computational limits</a> study.
+        </p>
+        <h2>Everything else</h2>
+        <p>
+          Bostrom's ancestor argument, Kipping's Bayesian test, nested simulations, observer
+          trees and the annotated reading room are in <a href="/studies/">all studies</a> and the
+          <a href="/lab/">lab</a>. Every number on this page is computed by the same engines in
+          your browser. <a href="/methods.html">Methods and API</a>.
+        </p>
+      </section>
+      <noscript><p>Enable JavaScript to draw the three figures. The <a href="/report.pdf">report</a> contains the same numbers.</p></noscript>
+    </main>
+    <footer>
+      <span>Built by <a href="https://korayoner.dev/koray-oner/">Koray Öner</a></span
+      ><span>MIT · code</span><a href="/methods.html">Methods &amp; API</a
+      ><a href="/privacy.html">Privacy</a><a href="/lab/#library">Reading room</a>
+      <a class="push" href="https://oss.korayoner.dev/">More projects</a>
+    </footer>
+    <script type="module" src="/home.js"></script>
+  </body>
+</html>

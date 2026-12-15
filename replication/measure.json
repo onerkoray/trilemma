@@ -1,0 +1,1424 @@
+{
+  "version": "0.7.0",
+  "model": "measure",
+  "input": {
+    "growth": 2,
+    "logCopies": 1,
+    "delay": 5,
+    "logRate": -2,
+    "decay": 0.0001,
+    "cutoff": 128
+  },
+  "result": {
+    "curve": [
+      {
+        "t": 0,
+        "triangle": {
+          "ordinary": 0.9900990099009901,
+          "log_ordinary": -0.004321373782642574,
+          "simulation": 0,
+          "log_simulation": null,
+          "fluctuation": 0.0099009900990099,
+          "log_fluctuation": -2.0043213737826426,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.9900990099009901,
+          "log_ordinary": -0.004321373782642574,
+          "simulation": 0,
+          "log_simulation": null,
+          "fluctuation": 0.0099009900990099,
+          "log_fluctuation": -2.0043213737826426,
+          "dominant": "ordinary"
+        }
+      },
+      {
+        "t": 2,
+        "triangle": {
+          "ordinary": 0.9845295249717542,
+          "log_ordinary": -0.006771255310482248,
+          "simulation": 0,
+          "log_simulation": null,
+          "fluctuation": 0.015470475028245868,
+          "log_fluctuation": -1.810496350878616,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.9708766141094706,
+          "log_ordinary": -0.012835959810110513,
+          "simulation": 0,
+          "log_simulation": null,
+          "fluctuation": 0.02912338589052945,
+          "log_fluctuation": -1.5357581352624625,
+          "dominant": "ordinary"
+        }
+      },
+      {
+        "t": 4,
+        "triangle": {
+          "ordinary": 0.9819461906740512,
+          "log_ordinary": -0.007912310312459906,
+          "simulation": 0,
+          "log_simulation": null,
+          "fluctuation": 0.01805380932594883,
+          "log_fluctuation": -1.7434311486230107,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.9523900218551201,
+          "log_ordinary": -0.021185163325916207,
+          "simulation": 0,
+          "log_simulation": null,
+          "fluctuation": 0.047609978144879855,
+          "log_fluctuation": -1.3223020178861333,
+          "dominant": "ordinary"
+        }
+      },
+      {
+        "t": 5,
+        "triangle": {
+          "ordinary": 0.8490577365401913,
+          "log_ordinary": -0.07106277641300561,
+          "simulation": 0.13477106929209384,
+          "log_simulation": -0.8704033258665874,
+          "fluctuation": 0.016171194167714845,
+          "log_fluctuation": -1.7912579082754359,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.09041603581010113,
+          "log_ordinary": -1.0437545380398259,
+          "simulation": 0.9041603581010115,
+          "log_simulation": -0.043754538039825826,
+          "fluctuation": 0.005423606088887426,
+          "log_fluctuation": -2.2657118603716064,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 6,
+        "triangle": {
+          "ordinary": 0.7963891289661933,
+          "log_ordinary": -0.09887467689954774,
+          "simulation": 0.1881234162912267,
+          "log_simulation": -0.7255571431358423,
+          "fluctuation": 0.015487454742579971,
+          "log_fluctuation": -1.8100199497087939,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.09033440801322759,
+          "log_ordinary": -1.044146797150368,
+          "simulation": 0.903344080132276,
+          "log_simulation": -0.044146797150367886,
+          "fluctuation": 0.006321511854496462,
+          "log_fluctuation": -2.1991790433087757,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 8,
+        "triangle": {
+          "ordinary": 0.7614035089685077,
+          "log_ordinary": -0.11838512604785527,
+          "simulation": 0.22350396545063825,
+          "log_simulation": -0.6507147671268868,
+          "fluctuation": 0.015092525580854136,
+          "log_fluctuation": -1.8212380793728244,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.09017161816239186,
+          "log_ordinary": -1.0449301366830477,
+          "simulation": 0.9017161816239188,
+          "log_simulation": -0.04493013668304767,
+          "fluctuation": 0.008112200213689415,
+          "log_fluctuation": -2.090861339245022,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 10,
+        "triangle": {
+          "ordinary": 0.7531755206249511,
+          "log_ordinary": -0.12310380367166135,
+          "simulation": 0.23180292036820668,
+          "log_simulation": -0.6348810968805854,
+          "fluctuation": 0.015021559006842338,
+          "log_fluctuation": -1.8232849919035525,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.09000944635775796,
+          "log_ordinary": -1.0457119096077292,
+          "simulation": 0.9000944635775795,
+          "log_simulation": -0.04571190960772921,
+          "fluctuation": 0.009896090064662572,
+          "log_fluctuation": -2.004536360831646,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 12,
+        "triangle": {
+          "ordinary": 0.7511458121190304,
+          "log_ordinary": -0.12427574974424513,
+          "simulation": 0.23384468574087744,
+          "log_simulation": -0.6310724952429132,
+          "fluctuation": 0.015009502140092279,
+          "log_fluctuation": -1.823633712913064,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08984788908951857,
+          "log_ordinary": -1.0464921218665606,
+          "simulation": 0.8984788908951857,
+          "log_simulation": -0.04649212186656061,
+          "fluctuation": 0.011673220015295761,
+          "log_fluctuation": -1.9328093288749153,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 14,
+        "triangle": {
+          "ordinary": 0.7506392940696125,
+          "log_ordinary": -0.12456870510953852,
+          "simulation": 0.2343528543452905,
+          "log_simulation": -0.6301297525390774,
+          "fluctuation": 0.01500785158509701,
+          "log_fluctuation": -1.8236814737472673,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08968694287439191,
+          "log_ordinary": -1.0472707793679772,
+          "simulation": 0.8968694287439192,
+          "log_simulation": -0.04727077936797715,
+          "fluctuation": 0.013443628381688914,
+          "log_fluctuation": -1.871483501112744,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 16,
+        "triangle": {
+          "ordinary": 0.7505125282895172,
+          "log_ordinary": -0.1246420536917411,
+          "simulation": 0.23447969446678305,
+          "log_simulation": -0.6298947604663994,
+          "fluctuation": 0.015007777243699854,
+          "log_fluctuation": -1.823683625030437,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08952660425537153,
+          "log_ordinary": -1.0480478879869557,
+          "simulation": 0.8952660425537151,
+          "log_simulation": -0.04804788798695575,
+          "fluctuation": 0.01520735319091334,
+          "log_fluctuation": -1.8179463674465932,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 18,
+        "triangle": {
+          "ordinary": 0.7504807800933431,
+          "log_ordinary": -0.12466042561429912,
+          "simulation": 0.2345113767892249,
+          "log_simulation": -0.6298360836229598,
+          "fluctuation": 0.01500784311743211,
+          "log_fluctuation": -1.8236817187830845,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08936686980147893,
+          "log_ordinary": -1.0488234535652672,
+          "simulation": 0.8936686980147893,
+          "log_simulation": -0.048823453565267204,
+          "fluctuation": 0.01696443218373181,
+          "log_fluctuation": -1.7704606720400204,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 20,
+        "triangle": {
+          "ordinary": 0.7504728274375132,
+          "log_ordinary": -0.12466502774793745,
+          "simulation": 0.23451929186843207,
+          "log_simulation": -0.629821425838497,
+          "fluctuation": 0.015007880694054726,
+          "log_fluctuation": -1.8236806313983556,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08920773610751925,
+          "log_ordinary": -1.049597481911726,
+          "simulation": 0.8920773610751926,
+          "log_simulation": -0.04959748191172594,
+          "fluctuation": 0.018714902817288097,
+          "log_fluctuation": -1.727812423747267,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 22,
+        "triangle": {
+          "ordinary": 0.7504708352834628,
+          "log_ordinary": -0.12466618059801793,
+          "simulation": 0.234521269352245,
+          "log_simulation": -0.6298177638511168,
+          "fluctuation": 0.015007895364292213,
+          "log_fluctuation": -1.82368020687472,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08904919979383943,
+          "log_ordinary": -1.0503699788024374,
+          "simulation": 0.8904919979383944,
+          "log_simulation": -0.05036997880243741,
+          "fluctuation": 0.020458802267766196,
+          "log_fluctuation": -1.68911979504839,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 24,
+        "triangle": {
+          "ordinary": 0.7504703362420321,
+          "log_ordinary": -0.12466646939140134,
+          "simulation": 0.23452176340733916,
+          "log_simulation": -0.6298168489440137,
+          "fluctuation": 0.015007900350628746,
+          "log_fluctuation": -1.8236800625814644,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0888912575060891,
+          "log_ordinary": -1.0511409499810433,
+          "simulation": 0.8889125750608913,
+          "log_simulation": -0.05114094998104326,
+          "fluctuation": 0.022196167433019658,
+          "log_fluctuation": -1.6537220078188437,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 26,
+        "triangle": {
+          "ordinary": 0.7504702112306441,
+          "log_ordinary": -0.12466654173504758,
+          "simulation": 0.23452188684251254,
+          "log_simulation": -0.6298166203630932,
+          "fluctuation": 0.015007901926843436,
+          "log_fluctuation": -1.8236800169694007,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0887339059149844,
+          "log_ordinary": -1.0519104011589642,
+          "simulation": 0.8873390591498441,
+          "log_simulation": -0.051910401158964094,
+          "fluctuation": 0.023927034935171475,
+          "log_fluctuation": -1.6211111163083147,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 28,
+        "triangle": {
+          "ordinary": 0.75047017991503,
+          "log_ordinary": -0.12466655985728411,
+          "simulation": 0.23452191768168154,
+          "log_simulation": -0.6298165632542227,
+          "fluctuation": 0.015007902403288477,
+          "log_fluctuation": -1.8236800031821672,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08857714171607409,
+          "log_ordinary": -1.0526783380156401,
+          "simulation": 0.885771417160741,
+          "log_simulation": -0.052678338015640105,
+          "fluctuation": 0.025651441123184904,
+          "log_fluctuation": -1.5908882307757295,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 30,
+        "triangle": {
+          "ordinary": 0.7504701720704365,
+          "log_ordinary": -0.12466656439692311,
+          "simulation": 0.23452192538657007,
+          "log_simulation": -0.6298165489860872,
+          "fluctuation": 0.015007902542993468,
+          "log_fluctuation": -1.8236799991394232,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08842096162950858,
+          "log_ordinary": -1.0534447661987694,
+          "simulation": 0.8842096162950859,
+          "log_simulation": -0.053444766198769325,
+          "fluctuation": 0.027369422075405554,
+          "log_fluctuation": -1.5627343729264571,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 32,
+        "triangle": {
+          "ordinary": 0.7504701701053662,
+          "log_ordinary": -0.12466656553410241,
+          "simulation": 0.23452192731156662,
+          "log_simulation": -0.6298165454213229,
+          "fluctuation": 0.01500790258306713,
+          "log_fluctuation": -1.8236799979797829,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08826536239981134,
+          "log_ordinary": -1.0542096913245438,
+          "simulation": 0.8826536239981135,
+          "log_simulation": -0.05420969132454375,
+          "fluctuation": 0.029081013602075115,
+          "log_fluctuation": -1.5363904604637395,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 34,
+        "triangle": {
+          "ordinary": 0.7504701696131184,
+          "log_ordinary": -0.12466656581896451,
+          "simulation": 0.23452192779250944,
+          "log_simulation": -0.6298165445306991,
+          "fluctuation": 0.015007902594372131,
+          "log_fluctuation": -1.8236799976526419,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08811034079565298,
+          "log_ordinary": -1.0549731189778833,
+          "simulation": 0.8811034079565299,
+          "log_simulation": -0.054973118977883276,
+          "fluctuation": 0.030786251247817194,
+          "log_fluctuation": -1.5116431906520211,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 36,
+        "triangle": {
+          "ordinary": 0.7504701694898116,
+          "log_ordinary": -0.12466656589032178,
+          "simulation": 0.23452192791266854,
+          "log_simulation": -0.629816544308185,
+          "fluctuation": 0.015007902597519966,
+          "log_fluctuation": -1.8236799975615507,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08795589360962769,
+          "log_ordinary": -1.0557350547126674,
+          "simulation": 0.8795589360962769,
+          "log_simulation": -0.05573505471266737,
+          "fluctuation": 0.032485170294095415,
+          "log_fluctuation": -1.4883148522296241,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 38,
+        "triangle": {
+          "ordinary": 0.7504701694589235,
+          "log_ordinary": -0.12466656590819655,
+          "simulation": 0.23452192794268917,
+          "log_simulation": -0.6298165442525919,
+          "fluctuation": 0.015007902598387312,
+          "log_fluctuation": -1.8236799975364517,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08780201765803232,
+          "log_ordinary": -1.0564955040519648,
+          "simulation": 0.8780201765803233,
+          "log_simulation": -0.05649550405196475,
+          "fluctuation": 0.03417780576164442,
+          "log_fluctuation": -1.4662558227211635,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 40,
+        "triangle": {
+          "ordinary": 0.7504701694511863,
+          "log_ordinary": -0.12466656591267412,
+          "simulation": 0.23452192795018958,
+          "log_simulation": -0.6298165442387025,
+          "fluctuation": 0.015007902598624228,
+          "log_fluctuation": -1.8236799975295959,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08764870978064782,
+          "log_ordinary": -1.0572544724882609,
+          "simulation": 0.8764870978064783,
+          "log_simulation": -0.057254472488260835,
+          "fluctuation": 0.035864192412873905,
+          "log_fluctuation": -1.4453389441281774,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 42,
+        "triangle": {
+          "ordinary": 0.750470169449248,
+          "log_ordinary": -0.12466656591379574,
+          "simulation": 0.23452192795206345,
+          "log_simulation": -0.6298165442352324,
+          "fluctuation": 0.015007902598688484,
+          "log_fluctuation": -1.8236799975277365,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0874959668405231,
+          "log_ordinary": -1.058011965483683,
+          "simulation": 0.8749596684052309,
+          "log_simulation": -0.05801196548368312,
+          "fluctuation": 0.037544364754246023,
+          "log_fluctuation": -1.425455239479911,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 44,
+        "triangle": {
+          "ordinary": 0.7504701694487625,
+          "log_ordinary": -0.12466656591407667,
+          "simulation": 0.23452192795253163,
+          "log_simulation": -0.6298165442343654,
+          "fluctuation": 0.015007902598705802,
+          "log_fluctuation": -1.8236799975272353,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08734378572376122,
+          "log_ordinary": -1.0587679884702244,
+          "simulation": 0.873437857237612,
+          "log_simulation": -0.058767988470224464,
+          "fluctuation": 0.03921835703862674,
+          "log_fluctuation": -1.4065106040390658,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 46,
+        "triangle": {
+          "ordinary": 0.750470169448641,
+          "log_ordinary": -0.12466656591414706,
+          "simulation": 0.2345219279526486,
+          "log_simulation": -0.6298165442341488,
+          "fluctuation": 0.015007902598710453,
+          "log_fluctuation": -1.8236799975271007,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08719216333930807,
+          "log_ordinary": -1.0595225468499645,
+          "simulation": 0.8719216333930807,
+          "log_simulation": -0.05952254684996445,
+          "fluctuation": 0.040886203267611214,
+          "log_fluctuation": -1.3884232165790111,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 48,
+        "triangle": {
+          "ordinary": 0.7504701694486104,
+          "log_ordinary": -0.12466656591416471,
+          "simulation": 0.23452192795267784,
+          "log_simulation": -0.6298165442340946,
+          "fluctuation": 0.015007902598711681,
+          "log_fluctuation": -1.8236799975270652,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0870410966187433,
+          "log_ordinary": -1.0602756459952885,
+          "simulation": 0.8704109661874331,
+          "log_simulation": -0.06027564599528849,
+          "fluctuation": 0.042547937193823666,
+          "log_fluctuation": -1.3711214905043265,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 50,
+        "triangle": {
+          "ordinary": 0.7504701694486029,
+          "log_ordinary": -0.12466656591416912,
+          "simulation": 0.23452192795268512,
+          "log_simulation": -0.6298165442340812,
+          "fluctuation": 0.015007902598712018,
+          "log_fluctuation": -1.8236799975270555,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08689058251607346,
+          "log_ordinary": -1.0610272912491052,
+          "simulation": 0.8689058251607347,
+          "log_simulation": -0.06102729124910518,
+          "fluctuation": 0.04420359232319195,
+          "log_fluctuation": -1.354542435113717,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 52,
+        "triangle": {
+          "ordinary": 0.7504701694486009,
+          "log_ordinary": -0.12466656591417023,
+          "simulation": 0.23452192795268698,
+          "log_simulation": -0.6298165442340777,
+          "fluctuation": 0.015007902598712103,
+          "log_fluctuation": -1.823679997527053,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0867406180075275,
+          "log_ordinary": -1.0617774879250614,
+          "simulation": 0.867406180075275,
+          "log_simulation": -0.06177748792506145,
+          "fluctuation": 0.04585320191719747,
+          "log_fluctuation": -1.3386303322640256,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 54,
+        "triangle": {
+          "ordinary": 0.7504701694486005,
+          "log_ordinary": -0.12466656591417052,
+          "simulation": 0.23452192795268745,
+          "log_simulation": -0.6298165442340768,
+          "fluctuation": 0.015007902598712125,
+          "log_fluctuation": -1.8236799975270523,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08659120009135454,
+          "log_ordinary": -1.0625262413077559,
+          "simulation": 0.8659120009135454,
+          "log_simulation": -0.06252624130775593,
+          "fluctuation": 0.04749679899510015,
+          "log_fluctuation": -1.3233356582826794,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 56,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.2345219279526875,
+          "log_simulation": -0.6298165442340767,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08644232578762368,
+          "log_ordinary": -1.0632735566529503,
+          "simulation": 0.8644232578762368,
+          "log_simulation": -0.06327355665295023,
+          "fluctuation": 0.049134416336139505,
+          "log_fluctuation": -1.3086141985312496,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 58,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08629399213802622,
+          "log_ordinary": -1.0640194391877784,
+          "simulation": 0.8629399213802622,
+          "log_simulation": -0.0640194391877784,
+          "fluctuation": 0.050766086481711596,
+          "log_fluctuation": -1.2944263147302575,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 60,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0861461962056798,
+          "log_ordinary": -1.0647638941109545,
+          "simulation": 0.8614619620567979,
+          "log_simulation": -0.06476389411095454,
+          "fluctuation": 0.05239184173752224,
+          "log_fluctuation": -1.2807363344708527,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 62,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08599893507493482,
+          "log_ordinary": -1.0655069265929782,
+          "simulation": 0.8599893507493482,
+          "log_simulation": -0.06550692659297822,
+          "fluctuation": 0.05401171417571701,
+          "log_fluctuation": -1.2675120392483135,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 64,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08585220585118289,
+          "log_ordinary": -1.0662485417763385,
+          "simulation": 0.858522058511829,
+          "log_simulation": -0.0662485417763386,
+          "fluctuation": 0.05562573563698825,
+          "log_fluctuation": -1.2547242325328614,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 66,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08570600566066738,
+          "log_ordinary": -1.066988744775716,
+          "simulation": 0.8570600566066736,
+          "log_simulation": -0.0669887447757161,
+          "fluctuation": 0.057233937732659015,
+          "log_fluctuation": -1.2423463733169395,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 68,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08556033165029592,
+          "log_ordinary": -1.0677275406781828,
+          "simulation": 0.8556033165029592,
+          "log_simulation": -0.06772754067818275,
+          "fluctuation": 0.05883635184674489,
+          "log_fluctuation": -1.230354263577859,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 70,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08541518098745512,
+          "log_ordinary": -1.0684649345434005,
+          "simulation": 0.8541518098745514,
+          "log_simulation": -0.06846493454340043,
+          "fluctuation": 0.06043300913799337,
+          "log_fluctuation": -1.218725780408349,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 72,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08527055085982715,
+          "log_ordinary": -1.0692009314038173,
+          "simulation": 0.8527055085982714,
+          "log_simulation": -0.06920093140381739,
+          "fluctuation": 0.06202394054190143,
+          "log_fluctuation": -1.207440645366688,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 74,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08512643847520805,
+          "log_ordinary": -1.0699355362648633,
+          "simulation": 0.8512643847520805,
+          "log_simulation": -0.06993553626486325,
+          "fluctuation": 0.06360917677271141,
+          "log_fluctuation": -1.196480225008003,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 76,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0849828410613286,
+          "log_ordinary": -1.0706687541051418,
+          "simulation": 0.849828410613286,
+          "log_simulation": -0.07066875410514188,
+          "fluctuation": 0.0651887483253855,
+          "log_fluctuation": -1.1858273576712244,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 78,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08483975586567644,
+          "log_ordinary": -1.0714005898766228,
+          "simulation": 0.8483975586567644,
+          "log_simulation": -0.07140058987662283,
+          "fluctuation": 0.06676268547755923,
+          "log_fluctuation": -1.1754662024806817,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 80,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08469718015532055,
+          "log_ordinary": -1.072131048504831,
+          "simulation": 0.8469718015532055,
+          "log_simulation": -0.07213104850483097,
+          "fluctuation": 0.06833101829147398,
+          "log_fluctuation": -1.1653821072288288,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 82,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08455511121673734,
+          "log_ordinary": -1.0728601348890345,
+          "simulation": 0.8455511121673737,
+          "log_simulation": -0.07286013488903442,
+          "fluctuation": 0.06989377661588903,
+          "log_fluctuation": -1.1555614923759672,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 84,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08441354635563883,
+          "log_ordinary": -1.0735878539024308,
+          "simulation": 0.844135463556388,
+          "log_simulation": -0.07358785390243093,
+          "fluctuation": 0.07145099008797315,
+          "log_fluctuation": -1.1459917488637155,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 86,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08427248289680216,
+          "log_ordinary": -1.0743142103923324,
+          "simulation": 0.8427248289680218,
+          "log_simulation": -0.07431421039233234,
+          "fluctuation": 0.07300268813517605,
+          "log_fluctuation": -1.1366611478140745,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 88,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08413191818390178,
+          "log_ordinary": -1.0750392091803478,
+          "simulation": 0.8413191818390177,
+          "log_simulation": -0.07503920918034784,
+          "fluctuation": 0.07454889997708056,
+          "log_fluctuation": -1.127558760492791,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 90,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08399184957934236,
+          "log_ordinary": -1.075762855062565,
+          "simulation": 0.8399184957934235,
+          "log_simulation": -0.07576285506256517,
+          "fluctuation": 0.07608965462723424,
+          "log_fluctuation": -1.1186743871680356,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 92,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0838522744640943,
+          "log_ordinary": -1.0764851528097306,
+          "simulation": 0.8385227446409432,
+          "log_simulation": -0.07648515280973045,
+          "fluctuation": 0.0776249808949625,
+          "log_fluctuation": -1.1099984937037806,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 94,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0837131902375307,
+          "log_ordinary": -1.0772061071674266,
+          "simulation": 0.837131902375307,
+          "log_simulation": -0.07720610716742657,
+          "fluctuation": 0.07915490738716235,
+          "log_fluctuation": -1.1015221549001983,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 96,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08357459431726572,
+          "log_ordinary": -1.0779257228562495,
+          "simulation": 0.8357459431726573,
+          "log_simulation": -0.07792572285624955,
+          "fluctuation": 0.08067946251007704,
+          "log_fluctuation": -1.0932370037374721,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 98,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08343648413899525,
+          "log_ordinary": -1.0786440045719838,
+          "simulation": 0.8343648413899524,
+          "log_simulation": -0.07864400457198392,
+          "fluctuation": 0.08219867447105246,
+          "log_fluctuation": -1.085135185799963,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 100,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08329885715633864,
+          "log_ordinary": -1.0793609569857763,
+          "simulation": 0.8329885715633866,
+          "log_simulation": -0.07936095698577617,
+          "fluctuation": 0.08371257128027469,
+          "log_fluctuation": -1.0772093182589382,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 102,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08316171084068273,
+          "log_ordinary": -1.0800765847443068,
+          "simulation": 0.8316171084068275,
+          "log_simulation": -0.08007658474430675,
+          "fluctuation": 0.08522118075248986,
+          "log_fluctuation": -1.069452452877429,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 104,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08302504268102678,
+          "log_ordinary": -1.0807908924699607,
+          "simulation": 0.8302504268102677,
+          "log_simulation": -0.08079089246996081,
+          "fluctuation": 0.0867245305087055,
+          "log_fluctuation": -1.0618580425730217,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 106,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.0828888501838296,
+          "log_ordinary": -1.081503884760997,
+          "simulation": 0.8288885018382959,
+          "log_simulation": -0.08150388476099713,
+          "fluctuation": 0.08822264797787462,
+          "log_fluctuation": -1.0544199111357062,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 108,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08275313087285799,
+          "log_ordinary": -1.0822155661917159,
+          "simulation": 0.8275313087285799,
+          "log_simulation": -0.08221556619171581,
+          "fluctuation": 0.08971556039856207,
+          "log_fluctuation": -1.0471322257501456,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 110,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08261788228903694,
+          "log_ordinary": -1.0829259413126244,
+          "simulation": 0.8261788228903696,
+          "log_simulation": -0.08292594131262435,
+          "fluctuation": 0.09120329482059346,
+          "log_fluctuation": -1.0399894720163705,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 112,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08248310199030118,
+          "log_ordinary": -1.0836350146506024,
+          "simulation": 0.8248310199030118,
+          "log_simulation": -0.0836350146506024,
+          "fluctuation": 0.09268587810668696,
+          "log_fluctuation": -1.0329864312011525,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 114,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08234878755144832,
+          "log_ordinary": -1.084342790709065,
+          "simulation": 0.823487875514483,
+          "log_simulation": -0.08434279070906513,
+          "fluctuation": 0.09416333693406871,
+          "log_fluctuation": -1.0261181594852056,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 116,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08221493656399358,
+          "log_ordinary": -1.085049273968125,
+          "simulation": 0.8221493656399357,
+          "log_simulation": -0.08504927396812503,
+          "fluctuation": 0.09563569779607074,
+          "log_fluctuation": -1.0193799689997143,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 118,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08208154663602608,
+          "log_ordinary": -1.0857544688847525,
+          "simulation": 0.8208154663602609,
+          "log_simulation": -0.08575446888475242,
+          "fluctuation": 0.09710298700371296,
+          "log_fluctuation": -1.0127674104701883,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 120,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08194861539206648,
+          "log_ordinary": -1.0864583798929346,
+          "simulation": 0.8194861539206648,
+          "log_simulation": -0.08645837989293455,
+          "fluctuation": 0.09856523068726868,
+          "log_fluctuation": -1.0062762573068842,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 122,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08181614047292599,
+          "log_ordinary": -1.0871610114038335,
+          "simulation": 0.81816140472926,
+          "log_simulation": -0.08716101140383342,
+          "fluctuation": 0.100022454797814,
+          "log_fluctuation": -0.999902490999486,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 124,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08168411953556713,
+          "log_ordinary": -1.0878623678059423,
+          "simulation": 0.8168411953556713,
+          "log_simulation": -0.0878623678059422,
+          "fluctuation": 0.10147468510876148,
+          "log_fluctuation": -0.9936422876898046,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 126,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08155255025296568,
+          "log_ordinary": -1.08856245346524,
+          "simulation": 0.8155255025296568,
+          "log_simulation": -0.08856245346524003,
+          "fluctuation": 0.10292194721737748,
+          "log_fluctuation": -0.9874920058102887,
+          "dominant": "simulation"
+        }
+      },
+      {
+        "t": 128,
+        "triangle": {
+          "ordinary": 0.7504701694486003,
+          "log_ordinary": -0.12466656591417057,
+          "simulation": 0.23452192795268756,
+          "log_simulation": -0.6298165442340766,
+          "fluctuation": 0.015007902598712134,
+          "log_fluctuation": -1.8236799975270521,
+          "dominant": "ordinary"
+        },
+        "box": {
+          "ordinary": 0.08142143031397411,
+          "log_ordinary": -1.0892612727253461,
+          "simulation": 0.8142143031397411,
+          "log_simulation": -0.08926127272534616,
+          "fluctuation": 0.10436426654628492,
+          "log_fluctuation": -0.9814481746884078,
+          "dominant": "simulation"
+        }
+      }
+    ],
+    "limit": {
+      "triangle": {
+        "ordinary": 0.7504701694486003,
+        "log_ordinary": -0.12466656591417057,
+        "simulation": 0.23452192795268756,
+        "log_simulation": -0.6298165442340766,
+        "fluctuation": 0.015007902598712134,
+        "log_fluctuation": -1.8236799975270521,
+        "dominant": "ordinary",
+        "logRate50": -0.18288725630912406
+      },
+      "box": {
+        "ordinary": 0.009009009009009005,
+        "log_ordinary": -2.0453229787866576,
+        "simulation": 0.0900900900900901,
+        "log_simulation": -1.0453229787866574,
+        "fluctuation": 0.9009009009009009,
+        "log_fluctuation": -0.045322978786657434,
+        "dominant": "fluctuation",
+        "logRate50": -2.9586073148417746
+      }
+    }
+  }
+}

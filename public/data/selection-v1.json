@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "synthetic": true,
+  "rows": 22815,
+  "sha256": "f14bb0ea2405412b4b1f0b82694d59e419799f6d343d149418f5bf4077f67c98",
+  "axes": {
+    "base": [
+      0,
+      3,
+      6
+    ],
+    "local": [
+      null,
+      3,
+      9
+    ],
+    "rarity": [
+      -15,
+      -9,
+      -6,
+      -3,
+      0
+    ],
+    "fullBias": [
+      0,
+      -2,
+      -6
+    ]
+  },
+  "summary": {
+    "full": {
+      "crossings": 4360,
+      "maxGap": 0.9999980000009984
+    },
+    "sim": {
+      "crossings": 9935,
+      "maxGap": 0.9999980009999997
+    }
+  }
+}

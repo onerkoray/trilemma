@@ -1,0 +1,99 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<title>When the middle wins | Observer selection in finite worlds</title>
+<style>
+@page {size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;color:#152c3b;font:11.6pt/1.45 'Liberation Serif',serif;font-variant-numeric:tabular-nums}
+article{position:relative;width:210mm;height:296.6mm;padding:15mm 21mm 18mm;break-after:page}
+article:last-child{break-after:auto}header,footer,small,h3,caption,th,td,.by,.top,figcaption{font-family:'Liberation Sans',sans-serif}
+header,footer,.by{display:flex;align-items:center;justify-content:space-between;font-size:9pt}
+header{border-top:3px solid #006961;padding:10px 0 19px;color:#006961;letter-spacing:.1em;font-weight:bold;text-transform:uppercase}
+footer{position:absolute;bottom:12mm;left:21mm;right:21mm;border-top:1px solid #b6c9c8;padding-top:9px;color:#49606d}
+h1,h2,p,figure{margin:0}h1{font-size:35pt;letter-spacing:-1.2px;font-weight:400;line-height:1.03}
+h2{font-size:24pt;letter-spacing:-.5px;font-weight:400;line-height:1.1;margin-bottom:17px}
+h3,caption{font-size:10pt;text-align:left;color:#006961;margin:19px 0 6px}
+h3{letter-spacing:.02em}p{margin:6px 0 10px}i{font-weight:400}
+.by{margin:19px 0 14px;color:#385569}.sub{font-size:17pt;margin-top:6px;color:#006961}
+.top{font-size:10.5pt;line-height:1.5;background:#eef5f2;padding:13px 16px;border-left:3px solid #006961}
+.eq{font-size:12pt;background:#f0f4f5;margin:11px 0;padding:9px 14px;text-align:center;font-style:italic}
+table{border-collapse:collapse;width:100%;margin:11px 0 13px}td,th{font-size:9.5pt;padding:6px 8px;text-align:right;border-bottom:1px solid #d3dfe1}td:first-child,th:first-child{text-align:left}th{color:#006961;background:#edf4f2}
+code{font:9.5pt 'Liberation Mono',monospace}
+small,figcaption{display:block;font-size:9.3pt;color:#435c68;line-height:1.47}
+figure{margin:16px 0}svg{width:100%;display:block}a{color:#006961}strong{color:#006961}
+article:last-child td,article:last-child th{padding:4px 8px} article:last-child p{line-height:1.4}
+.out{background:#fff1e4;color:#884512}sup,sub{line-height:0}
+</style></head><body>
+<article>
+<header>Trilemma &nbsp; / &nbsp; Research note 01 <span>Observer selection</span></header>
+<h1>When the middle wins</h1><div class="sub">A limit on bracketing observer probabilities in finite worlds</div>
+<div class="by"><b>Trilemma &nbsp; · &nbsp; Software by Koray Öner</b><span>14 December 2026 &nbsp; / &nbsp; Working draft 0.4.0</span></div>
+<div class="top"><b>Abstract.</b> Selecting a world first and pooling all observers give two familiar estimates. Can they bound an estimate obtained by conditioning on the existence of at least one matching observer? We prove a sufficient ordering condition, show why two worlds cannot violate the bound under our assumptions, and locate the unique maximum of a three-world counterexample. Two replication exercises clarify which results depend on selecting a copy and which depend on numerical interpretation.</div>
+<h3>01 &nbsp; The question</h3>
+<p>Imagine that only one of three possible worlds hosts full simulations. Which weight should it receive? A world chosen from the prior tends to be small. An observer chosen from the pooled population tends to live in the largest world. A requirement that someone match our data can favour the intermediate world instead.</p>
+<table><thead><tr><th>World</th><th>Prior weight</th><th>Base</th><th>Full simulation</th><th>Local simulation</th></tr></thead>
+<tbody><tr><td>A</td><td>1</td><td>1</td><td>0</td><td>0</td></tr>
+<tr><td>B</td><td>0.01</td><td>1</td><td>1,000,000</td><td>0</td></tr>
+<tr><td>C</td><td>0.0001</td><td>1</td><td>0</td><td>1,000,000,000,000</td></tr></tbody></table>
+<p>We count only observers in <i>full</i> simulations as targets. Treat the counts as exposure units. Each unit produces Poisson matches at the same rate r. Conditional on a nonempty set of matches, select one uniformly. At r = 10<sup>−6</sup>, the target share is 98.4272%. Both endpoint estimates are below 1%.</p>
+<figure id="curve"></figure>
+<figcaption><b>Figure 1.</b> Probability of a full simulation conditional on a match. At moderate rates, worlds B and C usually have matches and B has 100 times the prior weight of C. At higher rates, A becomes competitive. The endpoints are limits outside the displayed range.</figcaption>
+<footer>Illustrative worlds · No empirical estimate of our universe<span>01 / 05</span></footer>
+</article>
+<article><header>Trilemma &nbsp; / &nbsp; Research note 01 <span>Derivation</span></header>
+<h2>When the two endpoints suffice</h2>
+<p>Let a finite set of worlds have positive relative prior weights wᵢ, finite positive exposures Tᵢ, and fixed target shares sᵢ in [0, 1]. In world i, independent target and other Poisson counts have means rTᵢsᵢ and rTᵢ(1 − sᵢ). Conditional on a total of m matches, target count is binomial with parameters m and sᵢ. If m &gt; 0 a uniform draw therefore hits the target with probability sᵢ.</p>
+<div class="eq">gᵢ = 1 − exp(−rTᵢ) &nbsp; &nbsp; qᵢ = wᵢgᵢ / Σⱼ wⱼgⱼ &nbsp; &nbsp; X(r) = Σᵢ qᵢsᵢ</div>
+<p>As r approaches zero from above, gᵢ/r tends to Tᵢ. Hence X approaches the population-weighted share Σ wᵢTᵢsᵢ / Σ wᵢTᵢ (SIA here). As r grows without bound, gᵢ tends to one and X approaches the world-weighted share Σ wᵢsᵢ / Σ wᵢ (SSA here). These labels refer only to the indicated finite constructions.</p>
+<h3>Proposition 1 &nbsp; / &nbsp; A sufficient condition</h3>
+<p>If target shares are nondecreasing with exposure, X is nonincreasing in r. Reverse the ordering of shares and X is nondecreasing. Either ordering confines X to its endpoint interval. Two worlds always fit at least one ordering, including the constant case of equal exposures.</p>
+<p><i>Proof.</i> Put eᵢ = rTᵢ / (exp(rTᵢ) − 1). This is the derivative of ln gᵢ with respect to ln r. Differentiate the normalised weights and expand the covariance.</p>
+<div class="eq">dX / d ln r = Cov<sub>q</sub>(s, e) = Σ<sub>i &lt; j</sub> qᵢqⱼ (sᵢ − sⱼ)(eᵢ − eⱼ)</div>
+<p>The derivative of t / (exp(t) − 1) has numerator exp(t)(1 − t) − 1, negative for t &gt; 0 because its derivative is −t exp(t). Each summand therefore has the asserted sign. Equal exposures give zero contributions. The absolute slope is at most 1/4 by Cauchy–Schwarz, since both variables lie in [0, 1] and the variance of each is at most 1/4.</p>
+<h3>What can overturn the conclusion?</h3>
+<p>The benchmark places the largest share in the middle. Replacing C’s local copies with full copies restores the ordering. Removing C leaves a pair. Both changes eliminate the interior peak. An unordered sequence by itself does not guarantee a peak. The prior weights matter, as the next result shows.</p>
+<p>If different classes match at different rates, the same covariance argument applies to effective match intensities and conditional target shares. The large-rate limit need no longer equal the application’s match-conditioned SSA calculation. We restrict the endpoint claim to equal rates and full eligibility.</p>
+<footer>Finite worlds · Uniform draw among matching copies<span>02 / 05</span></footer></article>
+<article><header>Trilemma &nbsp; / &nbsp; Research note 01 <span>Counterexample</span></header>
+<h2>A unique interior maximum</h2>
+<p>Take three ordered exposures T₁ &lt; T₂ &lt; T₃. Only the middle world has a positive target share. Put a = T₁/T₂, b = T₃/T₂, and y = 1 − exp(−rT₂). This maps the positive rate axis onto (0, 1). Write the total contribution of the two outside worlds as</p>
+<div class="eq">A(y) = w₁ [1 − (1 − y)<sup>a</sup>] + w₃ [1 − (1 − y)<sup>b</sup>].</div>
+<p><b>Proposition 2.</b> X has exactly one interior maximum if w₃ b(b − 1) &gt; w₁ a(1 − a). Otherwise X decreases throughout. In particular, changing the middle prior weight alone changes the height, while leaving the location of an interior maximum fixed.</p>
+<p><i>Proof.</i> Since X = w₂s₂ / (w₂ + A/y), its derivative has the opposite sign to H(y) = yA′(y) − A(y). We have H(0) = 0 and H′(y) = yA″(y). After division by the positive factor (1 − y)<sup>a−2</sup>, the second derivative has sign given by</p>
+<div class="eq">w₁ a(1 − a) − w₃ b(b − 1) (1 − y)<sup>b−a</sup>.</div>
+<p>This expression increases strictly to a positive limit. If it starts nonnegative, H stays positive on (0, 1). Otherwise H initially decreases and then increases to positive infinity because a &lt; 1. It has one interior zero, with X increasing before and decreasing after it. This establishes a global maximum without inferring it from a grid.</p>
+<h3>Numerical enclosure &nbsp; / &nbsp; Default weights only</h3>
+<p>For the table on page 1 the strict inequality holds. Let G = w₁g₁ + w₃g₃. The derivative of G/g₂ has the sign of Q = g₂G′ − Gg₂′, now differentiating with respect to r. Ball arithmetic proves Q negative at the left rate and positive at the right rate below.</p>
+<table id="peak"></table>
+<p>For the height, both the numerator and denominator of X in its original form increase. Divide the lower numerator by the upper denominator and conversely. Outward decimal bounds enclose both ratios. At r = 10<sup>−6</sup> the same calculation gives 0.984272340480 &lt; X &lt; 0.984272340482.</p>
+<div class="top"><b>Interpretation.</b> The middle world is favoured because existence saturates. Once a match is nearly certain, adding further matches does little to the world’s likelihood. The result depends on the target definition and the choice of a uniform selector.</div>
+<footer>Numerical reference · replication/certify.py<span>03 / 05</span></footer></article>
+<article><header>Trilemma &nbsp; / &nbsp; Research note 01 <span>Replication A</span></header>
+<h2>Which observers count?</h2>
+<p>Srednicki and Hartle [1] distinguish a physical model from an assumption about which observer within it we are. Their red–blue example isolates this distinction without any simulation assumption. We reproduce their joint likelihoods and use a small example to check our implementation.</p>
+<h3>Two observational rules</h3>
+<p>There are N cycles. K are red and the rest blue. Each independently hosts an observer with probability p, regardless of colour. Each observer reports the correct colour. Under a rule that selects from red observers whenever possible, the likelihood of an observer existing and seeing red equals the probability of at least one occupied red cycle. Under a uniform draw from all observers, any nonempty configuration contributes its occupied red fraction.</p>
+<div class="eq">L<sub>red</sub> = 1 − (1 − p)<sup>K</sup> &nbsp; &nbsp; &nbsp; L<sub>all</sub> = (K/N) [1 − (1 − p)<sup>N</sup>]</div>
+<p>The second formula follows by exchangeability. Given m &gt; 0 occupied cycles, the expected occupied red count is mK/N. This is the discrete counterpart of the uniform selection step on page 2. Unlike the Poisson example, occupancy here is Bernoulli.</p>
+<h3>Worked example &nbsp; / &nbsp; Equal prior odds</h3>
+<p>Fix N = 12 and p = 0.4. Compare an all-red theory with K = 12 to a mixed theory with K = 3. The settings are ours. The Bayes factor divides the all-red likelihood by the mixed likelihood. With equal priors the posterior for the all-red theory is BF / (1 + BF).</p>
+<table id="cycle"></table>
+<p>As p approaches one, the first Bayes factor approaches one because both theories ensure a red observer. The second stays at four for every positive p. As p approaches zero, both factors tend to four. Violating equal occupancy across colours would invalidate the exchangeability argument.</p>
+<h3>An independent counting check</h3>
+<p>For every N from 2 to 9, every 1 ≤ K &lt; N and each p in {0.01, 0.3, 0.5, 1}, the test enumerates the nonempty subsets S of occupied cycles. A subset with m members has mass p<sup>m</sup>(1 − p)<sup>N−m</sup>. We multiply by either an indicator of any red member or the fraction of red members, then sum. The 144 settings check both formulas directly against the outcome space.</p>
+<small>Source location &nbsp; [1], Section V, equations (5.5) and (5.8). Test file &nbsp; test/ordering.test.mjs. Numerical tolerance for the likelihood comparison &nbsp; 2 × 10<sup>−13</sup> absolute.</small>
+<footer>Finite cycles · Illustrative input values<span>04 / 05</span></footer></article>
+<article><header>Trilemma &nbsp; / &nbsp; Research note 01 <span>Replication B</span></header>
+<h2>Checking the reported means</h2>
+<p>Neal’s interference example [2, 3] uses likelihood proportional to p exp(−Vpf). We model independent Gaussian log₁₀ p and log₁₀ f with means summing to zero and standard deviations a = 1.25 and b = 0.75. Each contains an independent additive log component of mean −1 and deviation c = 0.2, independent of its residual. We use untruncated logs. Let L = ln 10, d = c²L², β = L√(a² + b²).</p>
+<div class="eq">Z(u) = ∫<sub>−∞</sub><sup>∞</sup> exp(−z²/2) exp[−V exp(a²L² + u + βz)] dz</div>
+<p>Weighting a Gaussian by an exponential of a linear form shifts its mean by its covariance with that form, by completing the square. Weighting by p shifts ln(pf) by a²L². The extra factor f₁ or p₁ shifts it by d. Hence E[f₁ | data] = 0.1 exp(d/2) Z(d)/Z(0), and E[p₁ | data] is exp(d) times this value. At V = 0 the ratio of integrals is one.</p>
+<table id="neal"></table>
+<small>Compared with ±0.0005 rounding bins. Two intervals exclude their respective bins under this interpretation. Why the printed values differ remains open. No claim of source error follows.</small>
+<h3>Bounding the integration error</h3>
+<p>For t = V exp(a²L² + u + βz), the first five derivative magnitudes (orders 0–4) of exp(−t) are bounded by (1, 4, 32, 384, 6400), using β &lt; 4 and max t<sup>j</sup>exp(−t) = (j/e)<sup>j</sup> for j &gt; 0. The Gaussian factor gives (1, 1, 2, 5, 12). Leibniz’s rule bounds the fourth derivative of the product by 8412. Composite Simpson integration uses 32,768 panels on [−10, 10], step h = 20/32768. The error per integral is at most 20h⁴·10000/180 + 2 exp(−50)/10 &lt; 1.55 × 10<sup>−10</sup>. We add this radius before division in 160-bit ball arithmetic.</p>
+<h3>References and status</h3>
+<small>[1] M. Srednicki &amp; J. Hartle (2010). <a href="https://arxiv.org/abs/0906.0042">Science in a Very Large Universe</a>. Phys. Rev. D 81, 123524.<br>
+[2] R. M. Neal (2006). <a href="https://arxiv.org/abs/math/0608592">Puzzles of Anthropic Reasoning Resolved Using Full Non-indexical Conditioning</a>. Toronto Technical Report 0607, Section 7.1, pp. 38–41. [3] <a href="https://glizen.com/radfordneal/ftp/anth2.pdf#page=40">Partial revision</a> (2007), p. 40. [4] B. J. Brewer et al. (2026). <a href="https://arxiv.org/abs/2610.22896">arXiv:2610.22896</a>. Full indexical conditioning, our target estimate.<br>
+Project derivations on pp. 1–3. No external review or priority claim. AI assistance and reproduction: docs/REVIEW.md.</small>
+<footer>Numerical intervals · public/data/enclosures-v1.json<span>05 / 05</span></footer></article>
+</body></html>

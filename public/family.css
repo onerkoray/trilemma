@@ -1,0 +1,81 @@
+/* korayoner.dev family layer for the lab, Bell, note, ancestor and methods pages.
+   Loaded last. It maps the older palette to the family one and adds the dark theme. */
+@font-face{font-family:Inter;font-weight:100 900;font-display:swap;src:url(/fonts/inter.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(/fonts/jetbrains-mono.woff2) format("woff2")}
+:root{--ink:#111318;--slate:#5e6470;--muted:#5e6470;--line:#e2e4e9;--rule:#e2e4e9;--paper:#fff;--card:#f7f8fa;--wash:#eef0f4;--sea:#2b47b5;--accent:#2b47b5;--gold:#b26a00;--sel:#2b47b514;--bg:#fff;--serif:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+:root[data-theme=dark]{--ink:#e6e8eb;--slate:#8b919a;--muted:#8b919a;--line:#262a32;--rule:#262a32;--paper:#0b0d10;--card:#14171d;--wash:#1b1f27;--sea:#7d93f0;--accent:#7d93f0;--gold:#c88626;--sel:#7d93f024;--bg:#0b0d10;color-scheme:dark}
+body{font:14px/1.55 var(--sans);background:var(--paper);color:var(--ink)}
+h1,h2,h3,h4{font-family:var(--sans);font-weight:650;letter-spacing:-.03em}
+h1{font-size:clamp(26px,4vw,38px);letter-spacing:-.04em;line-height:1.16}
+a{color:var(--sea)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+
+/* Top bar, as on the study directory */
+header.kd{display:flex;align-items:center;gap:16px;height:56px;padding:0 25px 0 20px;border-bottom:1px solid var(--line);background:var(--paper);position:relative;z-index:5}
+header.kd .kd-brand{display:flex;align-items:center;gap:9px;font:650 15px var(--sans);letter-spacing:-.15px;color:var(--ink);text-decoration:none}
+header.kd .kd-by{font-size:13px;color:var(--muted);margin-left:-8px}
+header.kd .kd-nav{margin-left:auto;display:flex;align-items:center;gap:18px;font-size:13px}
+header.kd .kd-nav a{color:var(--muted);text-decoration:none;padding:7px 0 9px}
+header.kd .kd-nav a:hover{color:var(--ink)}
+header.kd .kd-nav a[aria-current]{color:var(--ink);box-shadow:inset 0 -2px var(--sea)}
+header.kd #theme{width:20px;height:30px;display:grid;place-items:center;color:var(--muted);background:none;border:0;padding:0}
+header.kd #theme span{display:block;width:15px;height:15px;background:linear-gradient(90deg,currentColor 50%,transparent 50%);border:1.5px solid;border-radius:100%}
+header.kd #copy{font-size:13px;padding:7px 12px}
+footer.kd-foot{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;border-top:1px solid var(--line);padding:22px 0 36px;margin-top:36px;color:var(--muted);font-size:13px;background:none}
+footer.kd-foot a{color:var(--muted)}footer.kd-foot a:hover{color:var(--ink)}
+footer.kd-foot .kd-by a{color:var(--ink)}footer.kd-foot .push{margin-left:auto}
+@media(max-width:760px){header.kd{padding:0 14px;gap:10px;height:auto;min-height:52px;flex-wrap:wrap}header.kd .kd-by{display:none}header.kd .kd-nav{order:3;width:100%;margin-left:0;overflow-x:auto;gap:14px;font-size:12px}header.kd #theme{margin-left:auto}footer.kd-foot .push{margin-left:0}}
+
+/* Surfaces */
+nav,.masthead,.skip{background:var(--paper)}
+.card,details,table,.bench,.notice:not(:empty){background:var(--card)}
+.card{border-radius:10px}
+button,input,select{background:var(--paper);border-color:var(--line);color:var(--ink);border-radius:7px}
+button:hover{background:var(--wash)}
+.primary,#copy{background:var(--sea);border-color:var(--sea);color:#fff}
+:root[data-theme=dark] .primary,:root[data-theme=dark] #copy{color:#0b0d10}
+.primary:hover,#copy:hover{background:var(--sea);filter:brightness(.92)}
+.sky{color:var(--ink);background:var(--paper);border-bottom:1px solid var(--line)}
+.sky .eyebrow{color:var(--sea)}
+.lead{width:auto;max-width:780px}
+.lead p,main p{color:var(--muted)}
+.call,#message{background:var(--wash);color:var(--ink)}
+#error{background:#c4352c1f;color:var(--ink)}
+td,th{border-bottom-color:var(--line)}
+th{background:var(--wash)}
+#inspect,.panel,.meter{background:var(--card)}
+.ruleBar>div:nth-child(2){background:var(--wash)}
+.ruleBar i{background:var(--sea)}
+.jump{background:var(--sea);color:#fff}
+:root[data-theme=dark] .jump{color:#0b0d10}
+.examples a{background:var(--wash);color:var(--sea)}
+.legend i.fog{background:#5a70d040}
+.heat button i{background:var(--gold);box-shadow:0 0 0 1px #00000040}
+.heat button[aria-pressed="true"],.heat button:hover{outline:2px solid var(--ink);box-shadow:inset 0 0 0 2px var(--paper)}
+.heat button:focus-visible{outline:3px solid var(--gold)}
+.files a:first-child{background:var(--sea);color:#fff}
+:root[data-theme=dark] .files a:first-child{color:#0b0d10}
+.outside{color:var(--gold);background:#b26a001a}
+#reftext,#interval{color:var(--muted);border-left-color:var(--gold)}
+#catalog tr.active{background:var(--sel)}
+.matrix td.diag{background:var(--sel)}
+.banner a{color:var(--gold)}
+pre{background:var(--card)}
+nav.sections{display:flex;gap:18px;flex-wrap:wrap;padding:12px 0;font-size:13px;border-bottom:1px solid var(--line)}
+nav.sections a{color:var(--muted)}nav.sections a:hover{color:var(--ink)}
+header.kd .kd-nav{border:0;background:none}
+header.kd .kd-nav a{font-size:13px;font-weight:500;padding:7px 0 9px;border-bottom:0}
+h2{font-size:clamp(22px,2.6vw,30px);letter-spacing:-.03em}
+nav.sections a{text-decoration:none}
+
+/* Ancestor argument. Horn palette checked for colour-vision separation on both surfaces; every horn is also named in text. */
+:root{--h1:#c88626;--h2:#1f8a5c;--h3:#5f76dc;--h12:#8b7d6b;--h0:#b3b8c0;--ok:#1f8a5c;--bad:#c4352c}
+:root[data-theme=dark]{--h2:#3fa27a;--h3:#7d93f0;--h12:#a39581;--h0:#5a606b;--ok:#3fa27a;--bad:#e0695f}
+.slider input[type=range],.ranges input[type=range]{accent-color:var(--sea)}
+.hbar div{color:var(--paper)}
+.btn{background:var(--sea);border-color:var(--sea);color:#fff;border-radius:8px}
+:root[data-theme=dark] .btn{color:#0b0d10}
+.btn:hover{background:var(--sea);filter:brightness(.92)}
+.chip{border-radius:7px}
+.chip.on{background:var(--sel);border-color:var(--sea);color:var(--ink)}
+input[type=radio],input[type=checkbox]{accent-color:var(--sea)}
