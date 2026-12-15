@@ -6,6 +6,7 @@
 - **References.** Corrected publication years, titles and DOIs in the reading room and on the ancestor-argument page (Bibeau-Delisle and Brassard 2021, Birch 2013, Chalmers 2024, Beane, Davoudi and Savage 2014, Hong et al. 2016, Lloyd 2002, Margolus and Levitin 1998, Srednicki and Hartle 2010). Added a consolidated bibliography, [docs/REFERENCES.md](docs/REFERENCES.md).
 - **Argument.** The ancestor-argument page now states how the fraction is derived and why at least one of the three propositions must hold.
 - **Addresses.** `/methods` and `/privacy` open their pages on Vercel, as they did on Cloudflare, and unknown addresses show a page with links back instead of the host's error. Every footer links to [research.korayoner.dev](https://research.korayoner.dev/); Trilemma is listed in the [open source directory](https://oss.korayoner.dev/).
+- **Registry.** The public registry is enabled, with records in an Upstash Redis database (free plan, US East) connected through Vercel. The privacy page names it.
 - **Metadata.** Canonical links, page descriptions, `robots.txt`, `sitemap.xml`, and repository links in `CITATION.cff` and `package.json`. The privacy page names the current host.
 
 No model changed. Exports keep schema 0.7.0.
