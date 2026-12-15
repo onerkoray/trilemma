@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.9.1-rc.2 · unpublished
+## 0.9.1-rc.2 · public review candidate
 
 Add the converse for universal bracketing, 2,500 exact triples, a printed-input reconstruction of Lloyd and an interval diagnostic for Neal. Align the logo, navigation and authorship metadata with the project family. Retain all model outputs and export schemas.
 

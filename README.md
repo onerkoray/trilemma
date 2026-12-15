@@ -3,6 +3,8 @@
 <!-- project-logo -->
 <img src="brand/logo.svg" alt="Trilemma logo" width="72">
 
+[![CI](https://github.com/onerkoray/trilemma/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/onerkoray/trilemma/actions/workflows/ci.yml)
+
 [Technical report](public/report.pdf) · [Reproduction](docs/VALIDATION.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [MIT code](LICENSE)
 
 **Simulation arguments turn on assumptions that are easy to leave implicit. Trilemma makes each one a control you can change, and shows when the conclusion changes with it.**
@@ -107,7 +109,7 @@ Test against a staging database first. See [provenance](docs/PROVENANCE.md) for 
 
 ## Status
 
-Local review candidate 0.9.1-rc.2 · 15 December 2026. See the [changelog](CHANGELOG.md).
+Public review candidate 0.9.1-rc.2 · 15 December 2026. See the [changelog](CHANGELOG.md).
 
 The four notes are AI-assisted working drafts. ChatGPT assisted with derivations, implementation and literature comparison, as each note states. Release 0.9.0 (literature check, report and interface) was prepared with Claude (Anthropic). OpenAI assisted with the follow-up and selection extensions and checks. None has had external review. No claim of priority or institutional endorsement is made.
 
