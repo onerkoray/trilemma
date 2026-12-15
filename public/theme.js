@@ -38,3 +38,28 @@
     });
   });
 })();
+
+// The Content-Security-Policy forbids inline style attributes. Views that need a computed
+// width or colour write it to data-css ("width:40%;background:var(--h1)"); this applies it
+// through the CSSOM, which the policy allows.
+(() => {
+  const apply = (el) => {
+    for (const rule of el.dataset.css.split(";")) {
+      const i = rule.indexOf(":");
+      if (i > 0) el.style.setProperty(rule.slice(0, i).trim(), rule.slice(i + 1).trim());
+    }
+    el.removeAttribute("data-css");
+  };
+  const scan = (root) => {
+    if (root.nodeType !== 1) return;
+    if (root.hasAttribute("data-css")) apply(root);
+    root.querySelectorAll("[data-css]").forEach(apply);
+  };
+  new MutationObserver((records) => {
+    for (const r of records) {
+      if (r.type === "attributes") scan(r.target);
+      else r.addedNodes.forEach(scan);
+    }
+  }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-css"] });
+  addEventListener("DOMContentLoaded", () => scan(document.documentElement));
+})();

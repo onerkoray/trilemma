@@ -8,10 +8,18 @@ import { extname, join, normalize, resolve, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { handleApi } from "../worker/api.mjs";
 import { MemoryLimiter, MemoryStore } from "../worker/stores.mjs";
+import { readFileSync } from "node:fs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../public");
 const portArg = process.argv.indexOf("--port");
 const PORT = portArg > -1 ? Number(process.argv[portArg + 1]) : 4173;
+// Serve the production security headers, so local tests see CSP violations. The local
+// server is plain HTTP, so upgrade-insecure-requests is left out here.
+const HEADERS = Object.fromEntries(
+  JSON.parse(readFileSync(resolve(ROOT, "../vercel.json"), "utf8"))
+    .headers.find((h) => h.source === "/(.*)")
+    .headers.map((h) => [h.key, h.key === "Content-Security-Policy" ? h.value.replace("; upgrade-insecure-requests", "") : h.value]),
+);
 const store = new MemoryStore();
 const limiter = new MemoryLimiter();
 
@@ -62,7 +70,7 @@ createServer(async (req, res) => {
         s?.isDirectory() && (await stat(join(file, "index.html")).catch(() => null))
           ? join(file, "index.html")
           : join(ROOT, "index.html");
-    res.writeHead(200, { "content-type": TYPES[extname(file)] || "application/octet-stream" });
+    res.writeHead(200, { ...HEADERS, "content-type": TYPES[extname(file)] || "application/octet-stream" });
     res.end(await readFile(file));
   } catch (e) {
     res.writeHead(500, { "content-type": "text/plain" });

@@ -10,6 +10,14 @@
 - **Page totals.** On Vercel, [middleware.ts](middleware.ts) counts how often each page is opened, one number per page in the registry database, with no IP address, cookie, browser ID or user agent. `/api/views` shows the totals and the privacy page describes them.
 - **Metadata.** Canonical links, page descriptions, `robots.txt`, `sitemap.xml`, and repository links in `CITATION.cff` and `package.json`. The privacy page names the current host.
 
+- **Security headers.** A strict Content-Security-Policy on every page: only the site's own scripts, styles, fonts and API, no inline code, no framing. Inline styles were moved to stylesheets; computed widths and colours are applied through the CSSOM. The same headers are mirrored for Cloudflare in `public/_headers`, and the local server sends them, so the browser test fails on any violation.
+- **Sharing cards.** Every page has Open Graph and Twitter metadata. The card image, drawn by `scripts/social.py`, shows Part I with the engine's limiting shares.
+- **One top bar.** All eleven pages use the same header markup, styled by `public/header.css`, with the GitHub link everywhere. A test fails if any page differs.
+- **Responsive Monte Carlo.** The 20,000-world run on the ancestor-argument page runs in a module worker. On a four-times slowed CPU the page now repaints about 30 ms after a click instead of 260 ms; results are identical.
+- **Checks.** The browser test runs in CI under the production headers. The Python replications run once instead of in both Node jobs. README figures (the Rare giant flip, 24,556 Bell trials, 22,815 atlas scenarios) are recomputed by a test. `npm run verify` fails on a file missing from `SHA256SUMS`.
+- **Python 3.14.** `replication/reference.py` bound a sequence to the numbered placeholders of the D1 statement, which Python 3.13 warns about and 3.14 rejects. It now checks their order and binds positionally.
+- **Discoverability.** The overview links the ancestor-argument page and its registry directly.
+
 No model changed. Exports keep schema 0.7.0.
 
 ## 0.9.1-rc.2 · public review candidate

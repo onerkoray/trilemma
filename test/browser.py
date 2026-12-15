@@ -114,7 +114,7 @@ with sync_playwright() as pw:
             },
         )
         page.wait_for_function(
-            "document.getElementById('message').textContent.includes('Verified')"
+            "() => document.getElementById('message').textContent.includes('Verified')"
         )
         assert page.inner_text("#results") == before
         page.click("#copy")
@@ -147,15 +147,15 @@ with sync_playwright() as pw:
         },
     )
     page.wait_for_function(
-        "document.getElementById('message').textContent.includes('Import stopped')"
+        "() => document.getElementById('message').textContent.includes('Import stopped')"
     )
     page.click(".examples a:first-child")
     page.wait_for_function(
-        "document.querySelector('#results .metrics strong:last-child')!=null && document.querySelector('#results .metrics').innerText.includes('98.43%')"
+        "() => document.querySelector('#results .metrics strong:last-child')!=null && document.querySelector('#results .metrics').innerText.includes('98.43%')"
     )
     page.click(".examples a:nth-child(2)")
     page.wait_for_function(
-        "document.querySelector('#results .metrics').innerText.includes('33.33%')"
+        "() => document.querySelector('#results .metrics').innerText.includes('33.33%')"
     )
     page.set_input_files(
         "#import",
@@ -228,11 +228,11 @@ with sync_playwright() as pw:
         assert replay.pop("input") == doc["input"] and replay == api.json()
     page.click("#open")
     page.wait_for_function(
-        "document.querySelector('#results .metrics')?.innerText.includes('98.43%')"
+        "() => document.querySelector('#results .metrics')?.innerText.includes('98.43%')"
     )
     page.goto(url + "/research/?mode=invalid&red=40")
     page.wait_for_function(
-        "document.querySelector('#status').textContent.includes('Invalid')"
+        "() => document.querySelector('#status').textContent.includes('Invalid')"
     )
     assert page.input_value("#red") == "3"
     print(
@@ -264,11 +264,11 @@ with sync_playwright() as pw:
     page.click("#fair")
     assert page.inner_text("#bf") == "1.8486" and page.inner_text("#pvalue") != p
     page.click("#copy")
-    page.wait_for_function("document.querySelector('#copy').innerText==='Copied'")
+    page.wait_for_function("() => document.querySelector('#copy').innerText==='Copied'")
     setup = page.evaluate("navigator.clipboard.readText()")
     page.goto(url + "/")
     page.goto(setup)
-    page.wait_for_function("document.querySelector('#bf').innerText==='1.8486'")
+    page.wait_for_function("() => document.querySelector('#bf').innerText==='1.8486'")
     with page.expect_download() as item:
         page.click("#save")
     path = item.value.path()
@@ -298,7 +298,7 @@ with sync_playwright() as pw:
     page.goto(url + "/")
     page.goto(url + "/quantum/#visibility=4")
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('Invalid')"
+        "() => document.querySelector('#status').innerText.includes('Invalid')"
     )
     assert page.input_value("#visibility") == "80"
     print(
@@ -359,7 +359,7 @@ with sync_playwright() as pw:
     assert not page.is_disabled("#json")
     page.click("#copy")
     page.wait_for_function(
-        "document.querySelector('#status').textContent.includes('copied')"
+        "() => document.querySelector('#status').textContent.includes('copied')"
     )
     setup = page.evaluate("navigator.clipboard.readText()")
     page.goto(url + "/")
@@ -389,7 +389,7 @@ with sync_playwright() as pw:
     page.click("#reset")
     page.set_input_files("#file", str(path))
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('Verified')"
+        "() => document.querySelector('#status').innerText.includes('Verified')"
     )
     assert page.input_value("#qubits") == "130"
     wrong = {**doc, "result": {}}
@@ -402,14 +402,14 @@ with sync_playwright() as pw:
         },
     )
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('Import stopped')"
+        "() => document.querySelector('#status').innerText.includes('Import stopped')"
     )
     assert page.input_value("#qubits") == "130"
     page.click("#theme")
     page.goto(url + "/")
     page.goto(url + "/limits/#qubits=0")
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('Invalid')"
+        "() => document.querySelector('#status').innerText.includes('Invalid')"
     )
     assert page.input_value("#qubits") == "100"
     print(
@@ -430,7 +430,7 @@ with sync_playwright() as pw:
     page.select_option("#target", "ordinary")
     page.click("#copy")
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('copied')"
+        "() => document.querySelector('#status').innerText.includes('copied')"
     )
     setup = page.evaluate("navigator.clipboard.readText()")
     page.goto(url + "/")
@@ -464,7 +464,7 @@ with sync_playwright() as pw:
     page.click("#reset")
     page.set_input_files("#file", str(path))
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('Verified')"
+        "() => document.querySelector('#status').innerText.includes('Verified')"
     )
     assert page.input_value("#delay") == "3"
     doc["result"]["limit"]["box"]["simulation"] = 0.93
@@ -477,7 +477,7 @@ with sync_playwright() as pw:
         },
     )
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('Import stopped')"
+        "() => document.querySelector('#status').innerText.includes('Import stopped')"
     )
     page.fill("#delay", "-1")
     assert page.is_hidden("#results") and page.is_disabled("#json")
@@ -486,7 +486,7 @@ with sync_playwright() as pw:
     assert page.is_visible("#results")
     page.goto(url + "/measure/#growth=0")
     page.wait_for_function(
-        "document.querySelector('#status').innerText.includes('Invalid')"
+        "() => document.querySelector('#status').innerText.includes('Invalid')"
     )
     print(
         "PASS measure scenarios, setup replay, API, exports, invalid inputs and modified results"

@@ -777,3 +777,7 @@ nav a {
 .examples a:hover {
   text-decoration: underline;
 }
+
+.eyebrow.spaced {
+  margin-bottom: 12px;
+}

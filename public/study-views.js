@@ -96,7 +96,7 @@ export function heatmap(s, r, { box, guide, note }) {
       const desc = `Full log ${v.full}, prior log ${v.prior}, gap ${fmt(v.gap)} points${v.crosses ? ", threshold crossed" : ""}`;
       return (
         (i % 13 === 0 ? `<span>${v.full}</span>` : "") +
-        `<button data-pick="${i}" style="background:${chartColor(v.gap)}" tabindex="${i === picked ? 0 : -1}" aria-pressed="${i === picked}" title="${desc}" aria-label="${desc}">${v.crosses ? "<i></i>" : ""}</button>`
+        `<button data-pick="${i}" data-css="background:${chartColor(v.gap)}" tabindex="${i === picked ? 0 : -1}" aria-pressed="${i === picked}" title="${desc}" aria-label="${desc}">${v.crosses ? "<i></i>" : ""}</button>`
       );
     })
     .join("");
@@ -110,7 +110,7 @@ export function heatmap(s, r, { box, guide, note }) {
        .map((v) => `<span>${v.prior}</span>`)
        .join("")}</div>
     <p class="small center">Prior odds B / A · log₁₀</p>
-    <div class="colorKey">0 ${scale.map((c) => `<i style="background:${c}"></i>`).join("")} 100 pp</div>
+    <div class="colorKey">0 ${scale.map((c) => `<i data-css="background:${c}"></i>`).join("")} 100 pp</div>
    </div><div id="inspect"></div></div>
    <div class="separate">${note(`An amber dot marks a cell with answers on both sides of ${fmt(s.threshold)}%. This slice has <strong>${r.crossings} of 169</strong> such cells. Each shade spans one sixth of the 0–100 percentage point range.`)}</div>`) +
     box(
@@ -130,7 +130,7 @@ export function inspect(s, r, i, pct) {
   $("inspect").innerHTML =
     `<div class="eyebrow">Selected scenario</div><div class="bigGap">${fmt(v.gap)} <small>pp</small></div>
     <p class="small">Prior odds · 10^${v.prior}<br>Full mass · 10^${v.full}</p>
-    ${ruleKeys.map((k, j) => `<div class="ruleBar"><div class="split"><span>${labels[j]}</span><b>${pct(v[k])}</b></div><div><i style="width:${v[k] * 100}%"></i></div></div>`).join("")}
+    ${ruleKeys.map((k, j) => `<div class="ruleBar"><div class="split"><span>${labels[j]}</span><b>${pct(v[k])}</b></div><div><i data-css="width:${v[k] * 100}%"></i></div></div>`).join("")}
     <a class="jump" href="${setupLink("selection", atCell(s, v.prior, v.full))}">Explain this cell →</a>`;
 }
 export function wireHeat(s, r, pct) {
