@@ -39,6 +39,17 @@
   ],
   "redirects": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "trilemma-two.vercel.app"
+        }
+      ],
+      "destination": "https://trilemma.korayoner.dev/$1",
+      "permanent": true
+    },
+    {
       "source": "/methods/",
       "destination": "/methods.html",
       "permanent": true
