@@ -7,6 +7,7 @@
 - **Argument.** The ancestor-argument page now states how the fraction is derived and why at least one of the three propositions must hold.
 - **Addresses.** `/methods` and `/privacy` open their pages on Vercel, as they did on Cloudflare, and unknown addresses show a page with links back instead of the host's error. Every footer links to [research.korayoner.dev](https://research.korayoner.dev/); Trilemma is listed in the [open source directory](https://oss.korayoner.dev/).
 - **Registry.** The public registry is enabled, with records in an Upstash Redis database (free plan, US East) connected through Vercel. The privacy page names it.
+- **Page totals.** On Vercel, [middleware.ts](middleware.ts) counts how often each page is opened, one number per page in the registry database, with no IP address, cookie, browser ID or user agent. `/api/views` shows the totals and the privacy page describes them.
 - **Metadata.** Canonical links, page descriptions, `robots.txt`, `sitemap.xml`, and repository links in `CITATION.cff` and `package.json`. The privacy page names the current host.
 
 No model changed. Exports keep schema 0.7.0.

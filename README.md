@@ -93,7 +93,7 @@ Bodies are JSON, at most 2,048 bytes. Exports keep schema 0.7.0 in this release 
 
 ## Privacy
 
-There are no accounts, cookies, analytics or third-party requests. The optional position registry stores a random identifier, the time, three rounded numbers, a stance and the computed classification. It stores nothing about the person or their connection: since 0.8.0 all writes share one limit of 20 per minute, and migration 0002 removes the IP digest that earlier editions kept. Retention and deletion are on the [privacy page](public/privacy.html); requests go to iletisim@korayoner.dev.
+There are no accounts, cookies, analytics scripts or third-party requests. On the public site the server keeps one total per page of how often it was opened, with nothing about the visitor ([middleware.ts](middleware.ts), totals at `/api/views`). The optional position registry stores a random identifier, the time, three rounded numbers, a stance and the computed classification. It stores nothing about the person or their connection: since 0.8.0 all writes share one limit of 20 per minute, and migration 0002 removes the IP digest that earlier editions kept. Retention and deletion are on the [privacy page](public/privacy.html); requests go to iletisim@korayoner.dev.
 
 ## Deploy
 
