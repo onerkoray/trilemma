@@ -6,6 +6,7 @@
     <meta name="author" content="Koray Öner" />
     <title>Privacy · Trilemma</title>
     <meta name="description" content="What Trilemma stores, for how long, and how to have a registry record deleted." />
+    <link rel="canonical" href="https://trilemma.korayoner.dev/privacy.html" />
     <link rel="icon" href="/favicon.svg" />
     <link rel="stylesheet" href="/site.css" />
     <script src="/theme.js"></script>
@@ -31,7 +32,7 @@
       <p>The registry on the <a href="/classic/">ancestor argument</a> page is optional. A submission stores a random identifier, the time, your three rounded inputs, your stance and the classification the model computes. Anyone with the record link can see these fields.</p>
       <p>The registry does not store your IP address or anything derived from it. Since version 0.8.0 all submissions share one limit of 20 per minute, so the application does not need to tell submitters apart.</p>
       <h2>Hosting</h2>
-      <p>The site runs on Cloudflare. To deliver pages, Cloudflare processes connection data such as IP addresses under its own <a href="https://www.cloudflare.com/privacypolicy/">privacy policy</a>. Trilemma does not receive those logs.</p>
+      <p>The public site at trilemma.korayoner.dev runs on Vercel. To deliver pages, Vercel processes connection data such as IP addresses under its own <a href="https://vercel.com/legal/privacy-policy">privacy policy</a>. The application code never reads the client address. When the registry is enabled there, records are kept in a Redis database connected through Vercel. A self-hosted copy on Cloudflare keeps them in D1 instead.</p>
       <h2>Your browser</h2>
       <p>The theme you choose is kept in your browser's local storage under <code>tri-theme</code>. It never leaves your device.</p>
       <h2>Retention and deletion</h2>

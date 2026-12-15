@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://trilemma.korayoner.dev/sitemap.xml

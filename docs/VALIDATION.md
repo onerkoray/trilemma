@@ -21,7 +21,7 @@ node scripts/replay.mjs replication/bell.json
 
 The first command needs Node 22 or later. The second uses Python 3.10+ with SQLite and calls the Node executable on PATH. It recomputes 96 cases with rational numbers and compares all three classes at both selection endpoints. It also exercises the SQL migration and the guarded insertion against local SQLite. The remaining commands check the included example exports and print their numerical records.
 
-The 137 Node tests include the original 27 checks and cover model identities, corner extrema, finite branching, prior sensitivity, evidence, mutual information, physical units, malformed inputs, concurrent local submissions and HTTP behavior. The tree tests compare expected counts on a grid of 100 parameter combinations with independent generation sums. The log-space engine and the rational implementation share modelling assumptions. Agreement does not validate the priors.
+The 139 Node tests include the original 27 checks and cover model identities, corner extrema, finite branching, prior sensitivity, evidence, mutual information, physical units, malformed inputs, concurrent local submissions and HTTP behavior, including the Vercel handler and its Redis REST store. The tree tests compare expected counts on a grid of 100 parameter combinations with independent generation sums. The log-space engine and the rational implementation share modelling assumptions. Agreement does not validate the priors.
 
 ## Selection and replication checks
 

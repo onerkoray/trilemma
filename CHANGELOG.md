@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased · public site
+
+- **Hosting.** The site is published at https://trilemma.korayoner.dev/ on Vercel. [vercel.json](vercel.json) and [api/handler.js](api/handler.js) run the same API handler as the Cloudflare Worker. The position registry uses a Redis REST store when one is configured and answers 503 otherwise. The Cloudflare configuration is kept for self-hosting.
+- **References.** Corrected publication years, titles and DOIs in the reading room and on the ancestor-argument page (Bibeau-Delisle and Brassard 2021, Birch 2013, Chalmers 2024, Beane, Davoudi and Savage 2014, Hong et al. 2016, Lloyd 2002, Margolus and Levitin 1998, Srednicki and Hartle 2010). Added a consolidated bibliography, [docs/REFERENCES.md](docs/REFERENCES.md).
+- **Argument.** The ancestor-argument page now states how the fraction is derived and why at least one of the three propositions must hold.
+- **Metadata.** Canonical links, page descriptions, `robots.txt`, `sitemap.xml`, and repository links in `CITATION.cff` and `package.json`. The privacy page names the current host.
+
+No model changed. Exports keep schema 0.7.0.
+
 ## 0.9.1-rc.2 · public review candidate
 
 Add the converse for universal bracketing, 2,500 exact triples, a printed-input reconstruction of Lloyd and an interval diagnostic for Neal. Align the logo, navigation and authorship metadata with the project family. Retain all model outputs and export schemas.

@@ -73,6 +73,75 @@ export class MemoryStore {
   }
 }
 
+/**
+ * Registry store for a Redis-compatible REST endpoint (Upstash, or Vercel's Upstash
+ * integration). Used by the Vercel Function. Records go in one key each; the two
+ * aggregates are kept as hash counters so /api/stats needs no scan.
+ */
+export class RedisRestStore {
+  constructor(url, token, fetchImpl = fetch, prefix = "trilemma:") {
+    Object.assign(this, { url: url.replace(/\/+$/, ""), token, fetchImpl, prefix });
+  }
+  async call(path, body) {
+    const r = await this.fetchImpl(this.url + path, {
+      method: "POST",
+      headers: { authorization: `Bearer ${this.token}`, "content-type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    if (!r.ok) throw new Error(`registry store returned ${r.status}`);
+    return r.json();
+  }
+  async insert(r) {
+    const bin = Math.floor((r.log10_x + 1000) / HIST_WIDTH) * HIST_WIDTH - 1000;
+    const out = await this.call("/multi-exec", [
+      ["SET", `${this.prefix}position:${r.id}`, JSON.stringify(r), "NX"],
+      ["HINCRBY", `${this.prefix}groups`, `${r.stance}|${r.implied}`, 1],
+      ["HINCRBY", `${this.prefix}histogram`, String(bin), 1],
+    ]);
+    if (!Array.isArray(out) || out.some((x) => x.error)) throw new Error("registry write failed");
+  }
+  async get(id) {
+    const { result } = await this.call("", ["GET", `${this.prefix}position:${id}`]);
+    return result ? JSON.parse(result) : null;
+  }
+  async aggregate() {
+    const [g, h] = await this.call("/pipeline", [
+      ["HGETALL", `${this.prefix}groups`],
+      ["HGETALL", `${this.prefix}histogram`],
+    ]);
+    const pairs = (a) => {
+      const out = [];
+      for (let i = 0; i + 1 < (a || []).length; i += 2) out.push([a[i], Number(a[i + 1])]);
+      return out;
+    };
+    return {
+      groups: pairs(g.result).map(([k, n]) => {
+        const [stance, implied] = k.split("|");
+        return { stance, implied, n };
+      }),
+      histogram: pairs(h.result)
+        .map(([bin, n]) => ({ bin: Number(bin), n }))
+        .sort((a, b) => a.bin - b.bin),
+    };
+  }
+}
+
+/** One shared fixed-window limit for registry writes, kept in the same REST store. */
+export class RedisRestLimiter {
+  constructor(url, token, limit = 20, fetchImpl = fetch, now = () => Date.now()) {
+    this.store = new RedisRestStore(url, token, fetchImpl);
+    Object.assign(this, { limit, now });
+  }
+  async allow() {
+    const key = `${this.store.prefix}limit:${Math.floor(this.now() / 60_000)}`;
+    const [count] = await this.store.call("/pipeline", [
+      ["INCR", key],
+      ["EXPIRE", key, 120],
+    ]);
+    return Number(count.result) <= this.limit;
+  }
+}
+
 /** Local stand-in for Cloudflare's rate limiting binding: one shared sliding minute, in memory. */
 export class MemoryLimiter {
   constructor(limit = 20, windowMs = 60_000, now = () => Date.now()) {

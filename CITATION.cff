@@ -7,6 +7,10 @@ authors:
     given-names: "Koray"
     orcid: "https://orcid.org/0009-0005-8730-3577"
 version: "0.9.1-rc.2"
+date-released: "2026-12-15"
+url: "https://trilemma.korayoner.dev/"
+repository-code: "https://github.com/onerkoray/trilemma"
+abstract: "Trilemma is an open laboratory for simulation arguments. It turns the assumptions behind them (observer-counting rules, cosmological cutoffs, priors, evidence models and physical limits of computation) into explicit, exportable parameters, and reports when a conclusion depends on the counting rule rather than on data. It does not estimate whether our universe is simulated."
 license: MIT
 keywords:
   - simulation hypothesis
@@ -18,3 +22,41 @@ keywords:
   - quantum information
   - physical limits of computation
   - cosmological measure problem
+references:
+  - type: article
+    authors:
+      - family-names: "Bostrom"
+        given-names: "Nick"
+    title: "Are we living in a computer simulation?"
+    journal: "The Philosophical Quarterly"
+    volume: 53
+    issue: 211
+    start: 243
+    end: 255
+    year: 2003
+    doi: "10.1111/1467-9213.00309"
+  - type: article
+    authors:
+      - family-names: "Bostrom"
+        given-names: "Nick"
+      - family-names: "Kulczycki"
+        given-names: "Marcin"
+    title: "A patch for the simulation argument"
+    journal: "Analysis"
+    volume: 71
+    issue: 1
+    start: 54
+    end: 61
+    year: 2011
+    doi: "10.1093/analys/anq107"
+  - type: article
+    authors:
+      - family-names: "Kipping"
+        given-names: "David"
+    title: "A Bayesian approach to the simulation argument"
+    journal: "Universe"
+    volume: 6
+    issue: 8
+    start: 109
+    year: 2020
+    doi: "10.3390/universe6080109"

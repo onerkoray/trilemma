@@ -4,7 +4,15 @@
   "description": "A comparative simulation hypothesis lab for cosmological measures, computational limits, Bell-test replication, observer selection, likelihoods, finite trees, recursive populations and physical bounds.",
   "type": "module",
   "license": "MIT",
-  "author": "Koray \u00d6ner",
+  "author": "Koray Öner",
+  "homepage": "https://trilemma.korayoner.dev/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/onerkoray/trilemma.git"
+  },
+  "bugs": {
+    "url": "https://github.com/onerkoray/trilemma/issues"
+  },
   "engines": {
     "node": ">=22"
   },

@@ -5,7 +5,7 @@
 
 [![CI](https://github.com/onerkoray/trilemma/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/onerkoray/trilemma/actions/workflows/ci.yml)
 
-[Technical report](public/report.pdf) · [Reproduction](docs/VALIDATION.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [MIT code](LICENSE)
+[Live site](https://trilemma.korayoner.dev/) · [Technical report](public/report.pdf) · [Reproduction](docs/VALIDATION.md) · [Citation](CITATION.cff) · [Security](SECURITY.md) · [MIT code](LICENSE)
 
 **Simulation arguments turn on assumptions that are easy to leave implicit. Trilemma makes each one a control you can change, and shows when the conclusion changes with it.**
 
@@ -30,7 +30,7 @@ For distinct positive exposures, monotone shares are necessary and sufficient fo
 Node.js 22 or later. There are no packages to install.
 
 ~~~sh
-npm run verify     # digests, 137 tests and all numerical replays
+npm run verify     # digests, all Node tests and the numerical replays
 npm run dev        # http://127.0.0.1:4173
 ~~~
 
@@ -97,7 +97,11 @@ There are no accounts, cookies, analytics or third-party requests. The optional 
 
 ## Deploy
 
-Local use needs no account. To publish on Cloudflare, create a D1 database, put its ID in [wrangler.toml](wrangler.toml) and apply both migrations. The rate limiting binding is already configured; no secret is needed.
+Local use needs no account. The same handler runs on two hosts.
+
+**Vercel** (the public site, https://trilemma.korayoner.dev/). [vercel.json](vercel.json) serves `public/` as static files and routes `/api/*` to [api/handler.js](api/handler.js); there is no build step. The stateless endpoints (`/api/research`, `/api/evaluate`) need nothing else. The position registry needs a Redis database with a REST interface, such as Upstash from the Vercel Marketplace, exposed as `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Without them, `/api/positions` and `/api/stats` answer 503 and the rest of the site works. Writes share one fixed-window limit of 20 per minute.
+
+**Cloudflare Workers.** Create a D1 database, put its ID in [wrangler.toml](wrangler.toml) and apply both migrations. The rate limiting binding is already configured; no secret is needed.
 
 ~~~sh
 npx wrangler d1 create trilemma
@@ -105,7 +109,7 @@ npx wrangler d1 migrations apply trilemma --remote
 npx wrangler deploy
 ~~~
 
-Test against a staging database first. See [provenance](docs/PROVENANCE.md) for source boundaries and registry notes.
+Test against a staging database first. A consolidated bibliography is in [docs/REFERENCES.md](docs/REFERENCES.md). See [provenance](docs/PROVENANCE.md) for source boundaries and registry notes.
 
 ## Status
 
