@@ -37,15 +37,15 @@ with sync_playwright() as pw:
  const x=t=>50+(t+16)*35,y=p=>149-132*p
  const d=first.result
  document.getElementById("curve").innerHTML=`<svg viewBox="0 0 630 193" xmlns="http://www.w3.org/2000/svg">
- <g fill="#365164" font-family="Liberation Sans,sans-serif" font-size="12">
- ${[0,.5,1].map(v=>`<path stroke="#cbd8d9" d="M50 ${y(v)}H610"/><text text-anchor="end" x="42" y="${y(v)+4}">${100*v}%</text>`).join("")}
+ <g fill="#5e6470" font-family="Liberation Sans,sans-serif" font-size="12">
+ ${[0,.5,1].map(v=>`<path stroke="#d9dce6" d="M50 ${y(v)}H610"/><text text-anchor="end" x="42" y="${y(v)+4}">${100*v}%</text>`).join("")}
  ${[-16,-12,-8,-4,0].map(v=>`<text x="${x(v)}" y="167" text-anchor="middle">${v}</text>`).join("")}
  <text x="330" y="188" text-anchor="middle">Log₁₀ match rate</text></g>
- <path d="M${d.curve.map(v=>x(v.rarity)+","+y(v.full)).join(" L")} V149 H50 Z" fill="#e0ede9"/>
- <path d="M${d.curve.map(v=>x(v.rarity)+","+y(v.full)).join(" L")}" stroke="#006961" stroke-width="2.5" fill="none"/>
- <circle cx="${x(d.peak.rarity)}" cy="${y(d.peak.full)}" r="4.6" fill="#b85812"/>
- <path d="M${x(d.peak.rarity)-6} ${y(d.peak.full)}H350L335 36" fill="none" stroke="#ac5213"/>
- <text x="330" y="40" font-family="Liberation Sans" font-size="13" text-anchor="end" fill="#934713">Maximum 98.9543%</text></svg>`
+ <path d="M${d.curve.map(v=>x(v.rarity)+","+y(v.full)).join(" L")} V149 H50 Z" fill="#eceff8"/>
+ <path d="M${d.curve.map(v=>x(v.rarity)+","+y(v.full)).join(" L")}" stroke="#2b47b5" stroke-width="2.5" fill="none"/>
+ <circle cx="${x(d.peak.rarity)}" cy="${y(d.peak.full)}" r="4.6" fill="#935200"/>
+ <path d="M${x(d.peak.rarity)-6} ${y(d.peak.full)}H350L335 36" fill="none" stroke="#935200"/>
+ <text x="330" y="40" font-family="Liberation Sans" font-size="13" text-anchor="end" fill="#935200">Maximum 98.9543%</text></svg>`
  table("peak",["Quantity","Lower endpoint","Upper endpoint"],[["Rate r",...cert.peak.rate],["Maximum X",...cert.peak.full]])
  table("cycle",["Selection pool","All red","Mixed","Bayes factor","Posterior"],["matching","observers"].map((v,i)=>[i?"All observers":"Red observers",...["all","some","bayesFactor","posterior"].map(k=>second.result[v][k].toFixed(6))]))
  table("neal",["V","Mean","Printed","Lower bound","Upper bound","Bin"],cert.neal.rows.map(v=>[v.volume,v.component==="p1"?"p₁":"f₁",v.printed,v.lower,v.upper,v.status]))

@@ -16,13 +16,13 @@ from followup import margin, audit
 audit()
 
 case = Fraction(2), Fraction(10), 10, Fraction(45,100), Fraction(1,10000)
-chart = ['<svg viewBox="0 0 630 112" role="img" aria-label="Fluctuation majority at K from 1 to 8 and from 23 onward"><g font-family="Arial" font-size="11" fill="#152c3b">']
+chart = ['<svg viewBox="0 0 630 112" role="img" aria-label="Fluctuation majority at K from 1 to 8 and from 23 onward"><g font-family="Inter" font-size="11" fill="#111318">']
 chart.append('<path d="M34 39 H622" stroke="#788997"/><text x="5" y="42">0</text>')
 for k in range(26):
     x = 43 + 22.5*k
     val = float(margin(*case,k))
     h = abs(val)*8.2
-    color = "#006961" if val > 0 else "#a34813"
+    color = "#2b47b5" if val > 0 else "#935200"
     chart.append(f'<rect x="{x-8}" y="{39-h if val>0 else 39}" width="16" height="{h}" fill="{color}"/>')
     if k in [0,1,4,8,9,10,15,20,23,25]:
         chart.append(f'<text x="{x}" y="100" text-anchor="middle">{k}</text>')

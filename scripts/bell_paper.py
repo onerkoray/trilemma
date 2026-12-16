@@ -35,9 +35,9 @@ with sync_playwright() as pw:
  for(const v of [name(r.run),r.wins,r.trials,f(r.ideal_tail),f(r.reference_tail),r.reported])tr.insertCell().textContent=v
  }
  const x=v=>152+v/21000*401
- document.getElementById("cross").innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 635 193" font-family="Liberation Sans,sans-serif" font-size="13" fill="#254559">
+ document.getElementById("cross").innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 635 193" font-family="Liberation Sans,sans-serif" font-size="13" fill="#111318">
  ${rows.map((r,i)=>`<g transform="translate(0,${8+26*i})"><text x="0" y="11">${name(r.run)}</text>
- <rect x="152" width="401" height="13" fill="#edf2f2"/><rect x="152" width="${x(+r.crossing_ppm)-152}" height="13" fill="#186f6a"/>
+ <rect x="152" width="401" height="13" fill="#f6f7fa"/><rect x="152" width="${x(+r.crossing_ppm)-152}" height="13" fill="#2b47b5"/>
  ${i>1?`<path d="M${x(630)} -2v17" stroke="#d2782a" stroke-width="3"/>`:""}
  <text x="620" y="11" text-anchor="end">${Number(r.crossing_ppm).toLocaleString("en-US")}</text></g>`).join("")}
  ${[0,5000,10000,15000,20000].map(v=>`<text x="${x(v)}" y="176" text-anchor="middle">${v.toLocaleString("en-US")}</text>`).join("")}

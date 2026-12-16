@@ -1,0 +1,8 @@
+@font-face{font-family:Inter;src:url('../public/fonts/inter.woff2');font-weight:100 900}
+@font-face{font-family:'JetBrains Mono';src:url('../public/fonts/jetbrains-mono.woff2');font-weight:100 800}
+body{font:10pt/1.44 Inter,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2{font-weight:620;letter-spacing:-.04em;text-wrap:balance}
+h1{font-size:29pt}h2{font-size:21pt}
+header,footer{font:8pt/1.3 'JetBrains Mono',monospace;letter-spacing:.02em}
+header{font-weight:650;border-top:3px solid #2b47b5}
+code{font-size:8.4pt}th,td{font-size:9pt}
