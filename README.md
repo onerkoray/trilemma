@@ -123,4 +123,6 @@ The four notes are AI-assisted working drafts. ChatGPT assisted with derivations
 
 Öner, Koray (2026). *Trilemma. Comparative models of the simulation hypothesis*, version 0.9.1-rc.2. Cite the experiment, the exported assumptions and the original works. See [CITATION.cff](CITATION.cff). Code is MIT; external works keep their own terms.
 
+Source code · Software Heritage [`swh:1:rev:9c1b501deff780b35814b3645b0e835b16e3f3c3`](https://archive.softwareheritage.org/swh:1:rev:9c1b501deff780b35814b3645b0e835b16e3f3c3/)
+
 Built by Koray Öner.
