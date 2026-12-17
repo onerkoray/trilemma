@@ -11,7 +11,7 @@ test("project identity and offline navigation stay consistent", () => {
   for (const name of pages) {
     const page = read(join("public", name));
     for (const marker of ['name="author" content="Koray Öner"', '/favicon.svg', 'Built by',
-      'https://korayoner.dev/koray-oner/', 'https://oss.korayoner.dev/', '/report.pdf']) {
+      'https://korayoner.dev/hakkimda/', 'https://oss.korayoner.dev/', '/report.pdf']) {
       assert.ok(page.includes(marker), name + " is missing " + marker);
     }
     assert.doesNotMatch(page, /<(script|img)[^>]*src=["']https?:/i);
